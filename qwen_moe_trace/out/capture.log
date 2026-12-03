@@ -1,0 +1,47 @@
+[env] torch=2.9.1+cu128 cuda=12.8 visible=1
+[gpu] NVIDIA H100 PCIe free=78.7GiB
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:00<00:06,  1.12it/s]Loading checkpoint shards:  25%|██▌       | 2/8 [00:01<00:05,  1.11it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:02<00:04,  1.11it/s]Loading checkpoint shards:  50%|█████     | 4/8 [00:03<00:03,  1.11it/s]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:04<00:02,  1.10it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:05<00:01,  1.13it/s]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:06<00:00,  1.14it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:06<00:00,  1.57it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:06<00:00,  1.26it/s]
+[load] attn_implementation=sdpa
+[load] 7.4s  params=14.32B mem=26.7GiB
+[opt] SGD
+[hook] GT 锚点: ['GT::attn', 'GT::moe']
+[prof] schedule(wait=1, warmup=1, active=3) total_steps=5
+[step 0] loss=14.1309 peak=55.3GiB
+[step 1] loss=13.9255 peak=55.3GiB
+[step 2] loss=13.8244 peak=55.3GiB
+[step 3] loss=13.7443 peak=55.3GiB
+[step 4] loss=13.6890 peak=55.3GiB
+[trace] out/traces/qwen15moe_a27b_step.json size=670.0MB
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                               GT::fwd2         0.00%       0.000us         0.00%       0.000us       0.000us        1.124s        66.54%        1.124s        1.124s             1  
+                                               GT::fwd3         0.00%       0.000us         0.00%       0.000us       0.000us        1.049s        62.06%        1.049s        1.049s             1  
+                                               GT::fwd4         0.00%       0.000us         0.00%       0.000us       0.000us        1.031s        61.02%        1.031s        1.031s             1  
+                                               aten::mm        16.46%        2.241s        18.36%        2.500s      61.742us     562.215ms        33.27%     562.421ms      13.890us         40491  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us     194.012ms        11.48%     194.012ms      72.882us          2662  
+                                              aten::mul         2.63%     357.455ms         4.17%     567.130ms      13.729us     183.364ms        10.85%     183.373ms       4.439us         41310  
+                                Optimizer.step#SGD.step         0.00%       0.000us         0.00%       0.000us       0.000us     152.668ms         9.03%     152.668ms      50.889ms             3  
+                                    aten::_foreach_add_         0.12%      16.447ms         0.21%      28.312ms       9.437ms     149.095ms         8.82%     149.095ms      49.698ms             3  
+                                             aten::add_         0.77%     104.879ms         1.41%     192.372ms      10.719us     130.096ms         7.70%     130.096ms       7.249us         17947  
+                                                GT::moe         0.00%       0.000us         0.00%       0.000us       0.000us     129.014ms         7.64%     129.014ms      43.005ms             3  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us     118.113ms         6.99%     118.113ms       8.570us         13782  
+                                 aten::_index_put_impl_         1.72%     234.815ms         8.07%        1.099s     127.653us      75.481ms         4.47%     157.800ms      18.323us          8612  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      65.854ms         3.90%      65.854ms       6.841us          9626  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us      62.851ms         3.72%      62.851ms       3.559us         17659  
+              nvjet_tst_320x128_64x3_1x2_h_bz_coopB_NNT         0.00%       0.000us         0.00%       0.000us       0.000us      61.373ms         3.63%      61.373ms     141.087us           435  
+                                          aten::nonzero         1.18%     160.454ms         3.71%     505.487ms     115.461us      56.426ms         3.34%      64.824ms      14.807us          4378  
+                                            aten::copy_         0.32%      42.983ms         0.56%      76.900ms      12.821us      55.858ms         3.31%      55.858ms       9.313us          5998  
+                                            aten::index         1.56%     212.426ms         2.55%     346.772ms      26.844us      53.285ms         3.15%      53.292ms       4.125us         12918  
+              nvjet_tst_256x128_64x4_2x4_v_bz_coopA_NTT         0.00%       0.000us         0.00%       0.000us       0.000us      47.926ms         2.84%      47.926ms      10.018us          4784  
+void at_cuda_detail::cub::DeviceRadixSortSingleTileK...         0.00%       0.000us         0.00%       0.000us       0.000us      47.883ms         2.83%      47.883ms       5.591us          8564  
+                                              aten::sum         0.38%      51.308ms         0.64%      86.963ms      17.533us      42.026ms         2.49%      42.039ms       8.476us          4960  
+                        aten::_flash_attention_backward         0.01%       1.209ms         0.03%       4.232ms      58.780us      40.373ms         2.39%      40.373ms     560.737us            72  
+                                            aten::fill_         0.32%      43.372ms         0.70%      95.148ms      10.262us      40.116ms         2.37%      40.116ms       4.327us          9272  
+void pytorch_flash::flash_bwd_dq_dk_dv_loop_seqk_par...         0.00%       0.000us         0.00%       0.000us       0.000us      36.118ms         2.14%      36.118ms     501.636us            72  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us      36.004ms         2.13%      36.004ms       4.012us          8975  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 13.617s
+Self CUDA time total: 1.690s
+
+[W1115 17:05:38.463173959 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

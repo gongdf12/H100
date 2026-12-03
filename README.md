@@ -20,7 +20,7 @@
 | [`eval_output/`](eval_output) | 各剪枝方法（OBS-Diff / Wanda / Diff-Pruning / RL）在 SD3、SDXL 上的**生成效果对比图**（12 张 PNG） | 17M | 12 |
 | [`out_model/`](out_model) | 3.4GB 剪枝 checkpoint 的说明（权重本身未上传，见该目录 README） | 4K | 1 |
 
-合计约 **43MB / 600+ 文件**，最大的单个文件 2.6MB（GCC3 validation 子集）。
+合计约 **42MB / 599 个文件**，最大的单个文件 2.6MB（GCC3 validation 子集）。
 
 ## 2. 各项目要点
 

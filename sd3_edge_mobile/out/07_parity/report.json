@@ -1,0 +1,170 @@
+{
+  "config": "/home/gdf/sd3_edge_mobile/configs/export_sd3_pruned.json",
+  "seed": 1234,
+  "schedule": {
+    "timesteps_max_abs_diff": 5.833249269926455e-05,
+    "sigmas_max_abs_diff": 2.946037169770932e-08,
+    "ok": true,
+    "sigma_first": 1.0,
+    "sigma_last": 0.0,
+    "timesteps_head": [
+      1000.0,
+      987.3806,
+      974.1078,
+      960.1293,
+      945.3875
+    ],
+    "sigmas_head": [
+      1.0,
+      0.987381,
+      0.974108,
+      0.960129,
+      0.945387
+    ],
+    "sigmas_tail": [
+      0.27804878,
+      0.19982699,
+      0.11090573,
+      0.00892857,
+      0.0
+    ]
+  },
+  "transformer": {
+    "name": "transformer_int4_vs_fp32",
+    "shape": [
+      1,
+      16,
+      64,
+      64
+    ],
+    "rel_l2": 0.04245442356730622,
+    "max_abs": 0.3417668342590332,
+    "cosine": 0.9992493638299058,
+    "mean_abs": 0.04466671724190974,
+    "fp32_bytes": 2760988,
+    "int4_human": "1.02GB"
+  },
+  "text_encoders": {
+    "clip_l": {
+      "per_prompt": [
+        {
+          "prompt": "a photo of a cat",
+          "rel_l2": 0.043480092667281804,
+          "cosine": 0.9991486706170598,
+          "max_abs": 13.07281494140625
+        },
+        {
+          "prompt": "An oil painting of a harbor at sunset, highly detailed",
+          "rel_l2": 0.04580146119254272,
+          "cosine": 0.999050734002095,
+          "max_abs": 13.07281494140625
+        },
+        {
+          "prompt": "赛博朋克风格的城市街道，霓虹灯，雨夜",
+          "rel_l2": 0.052973217079278705,
+          "cosine": 0.9986978626491396,
+          "max_abs": 13.07281494140625
+        },
+        {
+          "prompt": "a red apple on a wooden table",
+          "rel_l2": 0.0435689934985148,
+          "cosine": 0.9991537271153785,
+          "max_abs": 13.07281494140625
+        }
+      ],
+      "mean_rel_l2": 0.046455941109404514,
+      "min_cosine": 0.9986978626491396
+    },
+    "clip_g": {
+      "per_prompt": [
+        {
+          "prompt": "a photo of a cat",
+          "rel_l2": 0.2245236493116116,
+          "cosine": 0.9745649500093168,
+          "max_abs": 1.820218563079834
+        },
+        {
+          "prompt": "An oil painting of a harbor at sunset, highly detailed",
+          "rel_l2": 0.20785649516458057,
+          "cosine": 0.9782131002567993,
+          "max_abs": 2.0553321838378906
+        },
+        {
+          "prompt": "赛博朋克风格的城市街道，霓虹灯，雨夜",
+          "rel_l2": 0.23668925173155292,
+          "cosine": 0.9718684004643593,
+          "max_abs": 1.697953701019287
+        },
+        {
+          "prompt": "a red apple on a wooden table",
+          "rel_l2": 0.19241807433072866,
+          "cosine": 0.981313736809108,
+          "max_abs": 1.7244291305541992
+        }
+      ],
+      "mean_rel_l2": 0.21537186763461844,
+      "min_cosine": 0.9718684004643593
+    },
+    "t5": {
+      "per_prompt": [
+        {
+          "prompt": "a photo of a cat",
+          "rel_l2": 0.6647011401914249,
+          "cosine": 0.7521576238991289,
+          "max_abs": 5.796911597251892
+        },
+        {
+          "prompt": "An oil painting of a harbor at sunset, highly detailed",
+          "rel_l2": 0.5311869258424831,
+          "cosine": 0.8512996081726678,
+          "max_abs": 4.440353512763977
+        },
+        {
+          "prompt": "赛博朋克风格的城市街道，霓虹灯，雨夜",
+          "rel_l2": 0.5619542925246912,
+          "cosine": 0.8331606741275387,
+          "max_abs": 5.117658078670502
+        },
+        {
+          "prompt": "a red apple on a wooden table",
+          "rel_l2": 0.4583988254526784,
+          "cosine": 0.8896677666286353,
+          "max_abs": 3.8290444761514664
+        }
+      ],
+      "mean_rel_l2": 0.5540602960028194,
+      "min_cosine": 0.7521576238991289
+    }
+  },
+  "vae": {
+    "name": "vae_deployed_vs_fp32",
+    "shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "rel_l2": 0.0,
+    "max_abs": 0.0,
+    "cosine": 1.0000000000000002,
+    "mean_abs": 0.0,
+    "psnr_uint8": Infinity
+  },
+  "gates": [
+    {
+      "check": "transformer int4 rel_l2",
+      "value": 0.04245442356730622,
+      "limit": 0.05,
+      "higher_is_better": false,
+      "ok": true
+    },
+    {
+      "check": "vae PSNR(dB)",
+      "value": Infinity,
+      "limit": 35.0,
+      "higher_is_better": true,
+      "ok": true
+    }
+  ],
+  "passed": true
+}

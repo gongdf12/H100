@@ -16,7 +16,6 @@
 *.o
 
 # 数据集 / trace / 日志大文件
-*.tsv
 *.parquet
 *.arrow
 *.lmdb

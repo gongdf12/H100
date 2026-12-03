@@ -1,0 +1,438 @@
+{
+  "source_pt": "/home/gdf/prune_sd3/save_model/diff_prun/pruned_model_0.45.pt",
+  "class": "SD3Transformer2DModel",
+  "total_params": 1439327509,
+  "total_params_b": 1.439328,
+  "dtype_stats": {
+    "float32": 1439327509
+  },
+  "num_blocks": 24,
+  "blocks": [
+    {
+      "index": 0,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 1,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 2,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 3,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 4,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 5,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 6,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 7,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 8,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 9,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 10,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 11,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 12,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 13,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 14,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 15,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 16,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 17,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 18,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 19,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 20,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 21,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 22,
+      "heads": 13,
+      "attn_inner_dim": 832,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 3392,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    },
+    {
+      "index": 23,
+      "heads": 24,
+      "attn_inner_dim": 1536,
+      "attn_input_dim": 1536,
+      "head_dim": 64,
+      "ff_inner_dim": 6144,
+      "hidden_dim": 1536,
+      "ff_inner_is_block_aligned": true
+    }
+  ],
+  "config": {
+    "sample_size": 128,
+    "patch_size": 2,
+    "in_channels": 16,
+    "num_layers": 24,
+    "attention_head_dim": 64,
+    "num_attention_heads": 24,
+    "joint_attention_dim": 4096,
+    "caption_projection_dim": 1536,
+    "pooled_projection_dim": 2048,
+    "out_channels": 16,
+    "pos_embed_max_size": 192,
+    "dual_attention_layers": [],
+    "qk_norm": null
+  },
+  "notes": [
+    "block 0..22 已结构化剪枝(heads=13/ff_inner=3379)，block 23 未剪(heads=24/ff_inner=6144)。",
+    "ff_inner=3379 为奇数，MatMulNBits 的 block_size 必须是 >=16 的 2 的幂，因此导出前需零填充到 3392(=53*64)，该变换数学等价、无精度损失。",
+    "FFN 已零填充到 64 的整数倍（3379 -> 3392），数学等价，供 MatMulNBits block_size 使用。"
+  ],
+  "summary": {
+    "distinct_heads": [
+      13,
+      24
+    ],
+    "distinct_ff_inner": [
+      3392,
+      6144
+    ],
+    "heterogeneous": true
+  },
+  "padded": {
+    "block_size": 64,
+    "padded_blocks": [
+      {
+        "index": 0,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 1,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 2,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 3,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 4,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 5,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 6,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 7,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 8,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 9,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 10,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 11,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 12,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 13,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 14,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 15,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 16,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 17,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 18,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 19,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 20,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 21,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      },
+      {
+        "index": 22,
+        "from": 3379,
+        "to": 3392,
+        "pad": 13
+      }
+    ],
+    "max_abs_diff": 0.0
+  },
+  "pre_pad_summary": {
+    "distinct_heads": [
+      13,
+      24
+    ],
+    "distinct_ff_inner": [
+      3379,
+      6144
+    ],
+    "heterogeneous": true
+  }
+}

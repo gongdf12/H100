@@ -1,0 +1,68 @@
+{
+  "threads": 8,
+  "phone_factor": 1.5,
+  "bench": {
+    "transformer_int4": {
+      "median_ms": 3017.82,
+      "min_ms": 2977.54,
+      "max_ms": 3073.16,
+      "iters": 5
+    },
+    "transformer_int4_single_thread": {
+      "median_ms": 13546.37,
+      "min_ms": 13330.91,
+      "max_ms": 13555.52,
+      "iters": 3
+    },
+    "transformer_fp32": {
+      "median_ms": 2554.06,
+      "min_ms": 2522.89,
+      "max_ms": 2844.28,
+      "iters": 3
+    },
+    "speedup_vs_fp32": 0.85,
+    "vae_decode": {
+      "median_ms": 2813.11,
+      "min_ms": 2797.1,
+      "max_ms": 2845.72,
+      "iters": 3
+    },
+    "clip_l_int4": {
+      "median_ms": 24.38,
+      "min_ms": 24.01,
+      "max_ms": 25.51,
+      "iters": 3
+    },
+    "clip_g_int4": {
+      "median_ms": 136.21,
+      "min_ms": 135.96,
+      "max_ms": 136.52,
+      "iters": 3
+    },
+    "t5_int4": {
+      "median_ms": 782.1,
+      "min_ms": 779.56,
+      "max_ms": 802.14,
+      "iters": 3
+    },
+    "phone_estimate": {
+      "assumption": "手机 8 核 ≈ host 8 线程 × 1.5（粗估；ARM 有 dotprod/i8mm，4bit 路径通常比同频 x86 更划算，务必实测）",
+      "per_forward_ms": 4526.7,
+      "per_step_ms": 9053.5,
+      "steps": 28,
+      "denoise_s": 253.5,
+      "text_s": 1.41,
+      "vae_s": 4.22,
+      "total_s": 259.1,
+      "range_s": [
+        155.5,
+        518.3
+      ]
+    }
+  },
+  "host": {
+    "threads": 8,
+    "peak_rss_gb": 6.4,
+    "cpu_count": 152
+  }
+}

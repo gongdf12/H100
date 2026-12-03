@@ -1,0 +1,49 @@
+[env] torch=2.9.1+cu128 cuda=12.8 visible=1
+[gpu] NVIDIA H100 PCIe free=78.7GiB
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:00<00:06,  1.11it/s]Loading checkpoint shards:  25%|██▌       | 2/8 [00:01<00:05,  1.10it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:02<00:04,  1.09it/s]Loading checkpoint shards:  50%|█████     | 4/8 [00:03<00:03,  1.09it/s]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:04<00:02,  1.09it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:05<00:01,  1.11it/s]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:06<00:00,  1.12it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:06<00:00,  1.55it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:06<00:00,  1.24it/s]
+[load] attn_implementation=sdpa
+[load] 7.5s  params=14.32B mem=26.7GiB
+[cfg] gradient_checkpointing=on
+[opt] SGD
+[hook] GT 锚点: ['GT::attn', 'GT::moe']
+[prof] schedule(wait=1, warmup=1, active=4) total_steps=6
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+[step 0] loss=14.5470 peak=53.6GiB
+[step 1] loss=14.2857 peak=53.6GiB
+[step 2] loss=14.1421 peak=53.7GiB
+[step 3] loss=14.0218 peak=53.7GiB
+[step 4] loss=13.9316 peak=53.7GiB
+[step 5] loss=13.8665 peak=53.7GiB
+[trace] out/traces/verify_b2s512_ckpt.json size=1205.6MB
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                               GT::fwd2         0.00%       0.000us         0.00%       0.000us       0.000us     882.892ms        50.89%     882.892ms     882.892ms             1  
+                                               GT::fwd4         0.00%       0.000us         0.00%       0.000us       0.000us     871.790ms        50.25%     871.790ms     871.790ms             1  
+                                               GT::fwd3         0.00%       0.000us         0.00%       0.000us       0.000us     848.470ms        48.91%     848.470ms     848.470ms             1  
+                                               GT::fwd5         0.00%       0.000us         0.00%       0.000us       0.000us     826.258ms        47.63%     826.258ms     826.258ms             1  
+                                               aten::mm         9.93%        2.243s        11.91%        2.692s      37.593us     594.031ms        34.24%     594.083ms       8.297us         71604  
+                                                GT::moe         0.00%       0.000us         0.00%       0.000us       0.000us     254.001ms        14.64%     254.001ms      31.750ms             8  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us     243.232ms        14.02%     243.232ms      72.911us          3336  
+                                Optimizer.step#SGD.step         0.00%       0.000us         0.00%       0.000us       0.000us     202.986ms        11.70%     202.986ms      50.746ms             4  
+                                    aten::_foreach_add_         0.10%      22.600ms         0.17%      38.599ms       9.650ms     198.273ms        11.43%     198.273ms      49.568ms             4  
+                                              aten::mul         2.46%     555.174ms         3.92%     884.878ms      13.138us     164.367ms         9.47%     164.367ms       2.440us         67354  
+                                          aten::nonzero         1.54%     348.076ms         4.87%        1.100s      94.500us     114.868ms         6.62%     135.411ms      11.629us         11644  
+                                            aten::index         2.23%     503.874ms         3.72%     840.568ms      24.466us     104.603ms         6.03%     104.605ms       3.045us         34356  
+                                 aten::_index_put_impl_         1.37%     308.638ms         6.30%        1.422s     124.201us      83.844ms         4.83%     183.192ms      15.997us         11452  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      72.536ms         4.18%      72.536ms       3.778us         19202  
+                                             aten::add_         0.58%     130.875ms         1.09%     246.719ms      10.379us      64.225ms         3.70%      64.225ms       2.702us         23772  
+                    nvjet_tst_128x128_64x6_2x1_v_bz_NTT         0.00%       0.000us         0.00%       0.000us       0.000us      58.797ms         3.39%      58.797ms       5.470us         10750  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us      56.915ms         3.28%      56.915ms       1.942us         29306  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us      55.248ms         3.18%      55.248ms       2.983us         18522  
+void at_cuda_detail::cub::DeviceRadixSortSingleTileK...         0.00%       0.000us         0.00%       0.000us       0.000us      53.581ms         3.09%      53.581ms       4.679us         11452  
+                                       aten::index_add_         0.54%     121.430ms         0.82%     185.772ms      16.222us      50.694ms         2.92%      50.694ms       4.427us         11452  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      49.006ms         2.82%      49.006ms       4.279us         11452  
+                                              aten::sum         0.30%      68.194ms         0.47%     105.799ms      15.805us      46.139ms         2.66%      46.139ms       6.893us          6694  
+                                            aten::copy_         0.43%      97.628ms         0.79%     177.768ms      12.701us      39.107ms         2.25%      39.108ms       2.794us         13996  
+void at::native::(anonymous namespace)::write_indice...         0.00%       0.000us         0.00%       0.000us       0.000us      38.161ms         2.20%      38.161ms       3.332us         11452  
+void at::native::indexFuncLargeIndex<c10::BFloat16, ...         0.00%       0.000us         0.00%       0.000us       0.000us      37.925ms         2.19%      37.925ms       3.951us          9600  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 22.592s
+Self CUDA time total: 1.735s
+
