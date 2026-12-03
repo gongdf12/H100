@@ -96,11 +96,11 @@ BlueFog 去中心化异步训练包源码（`bluefog/{torch,common,run,tensorflo
 |---|---|---|
 | `prune_sd3/sd3-medium-diffusers/` | 29G | SD3-medium 原始 diffusers 权重 |
 | `prune_sd3/local_dataset/{train,test2017}` | 7.0G | COCO 采样子集图像（仅保留 `dataset_dict.json`） |
-| `prune_sd3/RL_obs/data/` | 2.8G | 剪枝校准用的中间激活 |
+| `prune_sd3/RL_obs/data/` | 2.8G | RL 训练最优模型 `best_3_model.pt`（已于 12-03 删除）+ 校准激活 |
 | `prune_sd3/GCC3/Train_GCC-training*.tsv` | 1.08G | GCC3M 训练集（仅保留 Validation 子集 + fruit.csv） |
 | `prune_sd3/eval/` | 213M | 213 张全量评测图（代表性对比图见 `eval_output/`） |
 | `prune_sd3/OBS-Diff-main/figures/` | 8.9M | 论文配图 |
-| `ppo_distill/DMD2/data_model_train/` | 51G | 训练数据 / 中间模型 |
+| `ppo_distill/DMD2/data_model_train/` | 51G | 训练数据（ImageNet lmdb 20G + 其 zip 13G 仍在）；其中权重/checkpoint `.bin`、`edm-*.pkl` 已于 12-03 删除 |
 | `ppo_distill/DMD2/wandb/` | 1.1G | wandb 运行记录 |
 | `ppo_distill/DMD2/train_change.log` | 155M | 超长训练日志（小日志已保留） |
 | `ppo_distill/DMD2/.git/` | 4.7M | 上游 DMD2 仓库历史 |
