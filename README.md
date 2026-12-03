@@ -18,9 +18,9 @@
 | [`moe_opt_lab/`](moe_opt_lab) | **MoE / 注意力优化真机复现**：GroupedGeMM、LoRAMoE Weight Pad、blockwise hybrid mask + 全部 results | 456K | — |
 | [`asyncddp-main/`](asyncddp-main) | **Asyncddp**（基于 BlueFog 的去中心化异步训练框架）源码 | 5.4M | — |
 | [`eval_output/`](eval_output) | 各剪枝方法（OBS-Diff / Wanda / Diff-Pruning / RL）在 SD3、SDXL 上的**生成效果对比图**（12 张 PNG） | 17M | 12 |
-| [`out_model/`](out_model) | 3.4GB 剪枝 checkpoint 的说明（权重本身未上传，见该目录 README） | 4K | 1 |
+| [`out_model/`](out_model) | 剪枝 checkpoint 的元信息（3.4GB 权重本身未上传，且已于 2026-12-03 从本机删除，见该目录 README） | 4K | 1 |
 
-合计约 **45MB / 694 个文件**，最大的单个文件 2.6MB（GCC3 validation 子集）。
+合计约 **45MB / 695 个文件**，最大的单个文件 2.6MB（GCC3 validation 子集）。
 
 ## 2. 各项目要点
 
@@ -116,6 +116,33 @@ BlueFog 去中心化异步训练包源码（`bluefog/{torch,common,run,tensorflo
 （SD3-medium：`stabilityai/stable-diffusion-3-medium-diffusers`；
 DMD2：`tianweiy/DMD2`；OBS-Diff：<https://arxiv.org/abs/2510.06751>；
 BLIP/COCO 采样说明见 `prune_sd3/totol_code/data/gcc3m_preprocessing.py`）。
+
+> 注意：表中的**权重类**文件（`sd3-medium-diffusers/`、`RL_obs/data/best_3_model.pt`、
+> `data_model_train/**/*.bin|pkl`、`out_model/*.pth`）已在 2026-12-03 的磁盘清理中
+> **从本机删除**，详见 [§3.1](#31-2026-12-03-磁盘清理已删除的-100mb-权重checkpoint)。
+> 数据集、ONNX 导出、trace 等非权重大文件仍在原路径。
+
+### 3.1 2026-12-03 磁盘清理：已删除的 >100MB 权重/checkpoint
+
+按要求把本机所有 >100MB 的**权重/checkpoint** 文件删除（只留代码、ONNX 导出、数据集与 trace），
+共 **40 个文件 / 72.46 GiB**，`/` 可用空间 181G → 253G。逐条记录（字节数 + 绝对路径）见
+[`DELETED_WEIGHTS_2026-12-03.txt`](DELETED_WEIGHTS_2026-12-03.txt)。
+
+| 分组 | 文件数 | 体积 | 内容 | 恢复方式 |
+|---|---|---|---|---|
+| `prune_sd3/sd3-medium-diffusers/**/*.safetensors` | 12 | 28.87 GiB | SD3-medium 原始权重（fp16 + fp32 两份） | 重新 `huggingface-cli download stabilityai/stable-diffusion-3-medium-diffusers` |
+| `.cache/modelscope/hub/**`（SDXL unet/TE、CLIP、bert、ImageReward 等） | 15 | 17.58 GiB | modelscope / HF 本地缓存 | 重新下载即可 |
+| `ppo_distill/DMD2/data_model_train/data/point_model/*.bin` | 4 | 7.93 GiB | EDM 教师/学生 checkpoint + optimizer（**自己产出**） | 需重训，或从 `tianweiy/DMD2` 取发布权重 |
+| `.../checkpoint_model_217500/*.bin` | 4 | 7.93 GiB | DMD2 第 217500 步训练 checkpoint + optimizer（**自己产出**） | 重训（训练数据 `data_model_train/data` 仍在） |
+| `out_model/diff_pruning_sd3medium_20.pth` | 1 | 3.39 GiB | **20% 差分剪枝权重，无副本** | 用 `prune_sd3/` 重新剪枝（md5 `6cc469a31e131153bf8a99bfd6855645`） |
+| `sd3_edge_mobile/out/01_fp32_reference/transformer_weights.safetensors` | 1 | 2.78 GiB | 端侧链路的 fp32 参考权重（**自己导出**） | 由剪枝权重重新导出（`scripts/01_load_inspect.py`） |
+| `prune_sd3/RL_obs/data/best_3_model.pt` | 1 | 2.78 GiB | **RL 结构化剪枝最优模型，无副本** | 重跑 `RL_obs` 训练 |
+| `ppo_distill/DMD2/data_model_train/data/edm-imagenet-64x64-cond-adm.pkl` | 1 | 1.10 GiB | EDM ImageNet-64 条件模型（**自己产出/转换**） | 上游 EDM 发布包 |
+| `.cache/torch/hub/checkpoints/inception_v3_google-*.pth` | 1 | 0.10 GiB | FID 用的 Inception 权重 | torchvision 自动重新下载 |
+
+其中 **约 25.9G 是本机训练/剪枝产出、GitHub 上没有副本**（`out_model/*.pth`、
+`RL_obs/data/best_3_model.pt`、两个 EDM/DMD2 checkpoint、`01_fp32_reference`），
+其余均为可从上游重新下载的权重或缓存。
 
 ## 4. 使用
 

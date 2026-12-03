@@ -1,4 +1,10 @@
-# 未上传的剪枝权重
+# 剪枝权重（已从本机删除）
+
+> ⚠️ **2026-12-03 更新**：为释放磁盘，`/home/gdf/out_model/diff_pruning_sd3medium_20.pth`
+> （3.4 GiB）已按"删除全部 >100MB 权重/checkpoint"的要求**从本机物理删除**，
+> 删除记录见仓库根目录 [`../DELETED_WEIGHTS_2026-12-03.txt`](../DELETED_WEIGHTS_2026-12-03.txt)。
+> 该权重从未上传到 GitHub（超出单文件限制），因此**目前没有任何副本**，
+> 需要时只能用 `prune_sd3/` 的流程重新剪枝生成。下面的 md5 仅供重新生成后校验。
 
 `diff_pruning_sd3medium_20.pth`（**3.4 GB**）超出 GitHub 单文件限制，因此没有放进仓库。
 本文件是可复原的元信息：
@@ -29,7 +35,14 @@ prune_sd3  ──►  out_model/diff_pruning_sd3medium_20.pth  ──►  sd3_ed
 
 对比效果图见 [`../eval_output/Diff_Pruning_SD3_test.png`](../eval_output/Diff_Pruning_SD3_test.png)。
 
-如果需要托管，建议用 Git LFS 或 Hugging Face Hub：
+**重新生成**（本机 SD3-medium 原始权重也已在同一次清理中删除，需先按 §3 说明重新下载）：
+
+```bash
+cd /home/gdf/prune_sd3 && bash totol_code/scripts/OBS_Diff_Structured.sh
+md5sum /home/gdf/out_model/diff_pruning_sd3medium_20.pth   # 应与上表一致
+```
+
+重新生成后如需托管，建议用 Git LFS 或 Hugging Face Hub：
 
 ```bash
 # Git LFS 方案
