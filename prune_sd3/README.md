@@ -7,6 +7,8 @@ SD3-Medium（MMDiT）上做**一次性剪枝**的工作区，三种技术路线�
 | `totol_code/` | 主入口：`main.py`、`rl_agent_structured.py`、`lib/`、`scripts/`（OBS_Diff_Structured/Semi/Unstructured、rl_*、sdxl_dist 等 9 个启动脚本）、`data/`（剪枝预算 json）、`sd3_medium_json_data/`（逐层重要性/OBS 统计，每份 244K） |
 | `OBS-Diff-main/` | OBS-Diff 官方实现（非结构化剪枝基线）；`figures/`（8.9M 论文配图）未上传 |
 | `RL_obs/` | RL + OBS 的结构化剪枝变体；`data/`（2.8G 校准激活）未上传 |
+| `total_code_large/` | **SD3-Large** 分支的整套代码（`lib/dist_rl_sd3large.py`、`prune.py`、`rl.py`、`dataloader.py`、`test.py` 等 7 个文件与 `totol_code` 不同） |
+| `total_model_sdxl/` | **SDXL** 分支的整套代码（`lib/dist_rl_sdxl.py`、`dataloader.py`、`prune.py`、`rl.py`、`test.py` 等 8 个文件与 `totol_code` 不同） |
 | `GCC3/` | `fruit.csv` + `Validation_GCC-1.1.0-Validation.tsv`（2.6M）；`Train_GCC-training*.tsv`（1.08G）未上传 |
 | `local_dataset/` | `dataset_dict.json`（COCO 采样字典）；`train/`+`test2017/` 图像 7G 未上传 |
 

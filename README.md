@@ -11,8 +11,8 @@
 
 | 目录 | 是什么 | 体积 | 文件数 |
 |---|---|---|---|
-| [`prune_sd3/`](prune_sd3) | SD3-Medium 结构化/非结构化**剪枝**主项目：OBS-Diff 复现 + 基于 OBS/RL 的结构化剪枝 + GCC3/本地数据集小样 | 5.8M | — |
-| [`ppo_distill/`](ppo_distill) | **DMD2**（Distribution Matching Distillation）训练框架 + PPO/a3c 训练日志 | 8.8M | — |
+| [`prune_sd3/`](prune_sd3) | SD3-Medium 结构化/非结构化**剪枝**主项目：OBS-Diff 复现 + 基于 OBS/RL 的结构化剪枝 + SD3-Large/SDXL 代码分支 + GCC3/本地数据集小样 | 11M | — |
+| [`ppo_distill/`](ppo_distill) | **DMD2**（Distribution Matching Distillation）训练框架 + PPO/a3c 训练日志 + wandb run 记录 | 8.9M | — |
 | [`sd3_edge_mobile/`](sd3_edge_mobile) | SD3-medium(pruned 0.45) → **INT4 端侧部署工具链**：导出/量化/数值验收脚本 + Android(Kotlin) 工程源码 | 3.7M | — |
 | [`qwen_moe_trace/`](qwen_moe_trace) | **proftrace**：PyTorch Profiler Chrome trace 调用链还原工具（Qwen1.5-MoE 真机 trace 归因） | 1.8M | — |
 | [`moe_opt_lab/`](moe_opt_lab) | **MoE / 注意力优化真机复现**：GroupedGeMM、LoRAMoE Weight Pad、blockwise hybrid mask + 全部 results | 456K | — |
@@ -20,7 +20,7 @@
 | [`eval_output/`](eval_output) | 各剪枝方法（OBS-Diff / Wanda / Diff-Pruning / RL）在 SD3、SDXL 上的**生成效果对比图**（12 张 PNG） | 17M | 12 |
 | [`out_model/`](out_model) | 3.4GB 剪枝 checkpoint 的说明（权重本身未上传，见该目录 README） | 4K | 1 |
 
-合计约 **42MB / 599 个文件**，最大的单个文件 2.6MB（GCC3 validation 子集）。
+合计约 **45MB / 694 个文件**，最大的单个文件 2.6MB（GCC3 validation 子集）。
 
 ## 2. 各项目要点
 
@@ -32,6 +32,8 @@ totol_code/          RL/OBS 结构化剪枝主入口（main.py, rl_agent_structu
   sd3_medium_json_data/  SD3-medium 逐层重要性/OBS 统计（prune_num0..N.json，每份 244K）
 OBS-Diff-main/       OBS-Diff 官方实现（非结构化剪枝基线，figures/ 已剔除）
 RL_obs/              RL + OBS 的结构化剪枝变体（data/ 校准激活 2.8G 已剔除）
+total_code_large/    SD3-**Large** 分支代码（`lib/dist_rl_sd3large.py`、`prune.py`、`rl.py` 等 7 个文件与 totol_code 不同）
+total_model_sdxl/    **SDXL** 分支代码（`lib/dist_rl_sdxl.py`、`dataloader.py` 等 8 个文件与 totol_code 不同）
 GCC3/                fruit.csv + Validation_GCC-1.1.0-Validation.tsv（2.6M，训练集 1.08G 未上传）
 local_dataset/       dataset_dict.json（COCO 采样字典；图像 7G 未上传）
 setup.py / requirements.txt
@@ -42,7 +44,8 @@ setup.py / requirements.txt
 `test.py` 是 SDXL DMD2 4-step 推理的最小复现脚本；`DMD2/` 是完整训练框架
 （`main/train_sd.py`、`main/sd_guidance.py`、`main/edm`、`dnnlib`、`torch_utils`、
 `experiments/`、`fsdp_configs/`、`docs/`）。`train_old.log` / `train_new_a3c.log`
-是训练过程的完整日志（155MB 的 `train_change.log` 与 `wandb/`、`data_model_train/` 未上传）。
+是训练过程的完整日志（155MB 的 `train_change.log` 与 `wandb/`、`data_model_train/` 未上传），
+`wandb_runs/` 保留 `/home/gdf/wandb/wandb` 下 7 个 run 的日志（2025-12-21 ~ 12-28 的 PPO/a3c 训练）。
 
 ### 2.3 `sd3_edge_mobile/` —— INT4 端侧部署
 
@@ -75,6 +78,17 @@ flex_attention / FA4 `mask_mod`）。`results/` 保留全部 json/log 与 `REPOR
 BlueFog 去中心化异步训练包源码（`bluefog/{torch,common,run,tensorflow}`、`test/`、
 `examples/`、`docs/`、dockerfile、Makefile）。已剔除编译产物 `build/`、`dist/`、`tmp/`、
 `resources/`、`bluefog/MNIST/`（64M）与 `.so` / `.o` 二进制。
+
+### 2.7 与 `gongdf12` 账号下其他仓库的对应关系
+
+同一台机器上的工作还分散在另外几个仓库里，避免重复上传：
+
+| 本机路径 | 已存在的 GitHub 仓库 | 说明 |
+|---|---|---|
+| `prune_sd3/total_code_large/`、`total_model_sdxl/` | 本仓库 `prune_sd3/` | 之前只把 prune_num json 数据（`sd3medium/`、`sdlarge/`、`sdxl_cat/`、`sdxl_fruit/`）和 `RL_obs_var/` 放在了 [`task_aware_diff_pruning`](https://github.com/gongdf12/task_aware_diff_pruning)，两份分支代码本次补齐到本仓库 |
+| `prune_sd3`（论文代码 + eval 脚本） | [`task_aware_diff_pruning`](https://github.com/gongdf12/task_aware_diff_pruning)（public） | 含 `RL_obs_var/lib` 全量（concept/diff_pruning/wanda 等）与 `eval/` 脚本 |
+| `ppo_distill/DMD2` | [`ppo_DMD2`](https://github.com/gongdf12/ppo_DMD2)（private） | 上游 fork + wandb 媒体文件；本仓库保留精简版与日志 |
+| `asyncddp-main` | [`asyncddp`](https://github.com/gongdf12/asyncddp)（public） | 该仓库含 `bluefog/MNIST` 数据与 `resources/` PDF，本仓库只留源码 |
 
 ## 3. 未纳入仓库的内容及原因
 

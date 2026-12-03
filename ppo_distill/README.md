@@ -9,6 +9,7 @@ DMD2/          完整训练框架（fork 自 tianweiy/DMD2，NeurIPS 2024）
   fsdp_configs/ docs/ figures/
   train_old.log        初始训练日志（12K）
   train_new_a3c.log    actor-critic（PPO 式）训练日志（2.0M）
+wandb_runs/            /home/gdf/wandb/wandb 的 7 个 run（2025-12-21 ~ 12-28）日志快照
 ```
 
 上游：<https://github.com/tianweiy/DMD2>（论文 arXiv 2405.14867）。

@@ -1,0 +1,233 @@
+# a=[1,2]
+# b=[1,3]
+# c=a+b
+# print(c)
+# from collections import defaultdict
+# modules_by_block = defaultdict(list)  # 创建一个字典
+# modules_by_block[1].append('111')
+# print(modules_by_block)
+# a=[[(0,'attn.0'),(0,"attn.1")],[(1,'ff.2'),(1,'ff.3')]]
+# for g_idx, group in enumerate(a):
+#         print(f"Group {g_idx + 1}: {[(block_idx, name) for block_idx, name in group]}")
+# import numpy as np
+# a={1:1,2:2}
+# c=[1,2]
+# a.values()*2
+# print(a)
+# # d=a.values()+c
+# # print (d)
+# import torch
+# m=torch.tensor([1.0,2.0,3.0])
+# print(float(m[1]))
+# import os 
+# print(os.path.isdir('/home/gdf/prune_sd3/save_model'))
+# import torch
+# import torch.nn as nn
+
+# class Dispatcher:
+#     def __init__(self):
+#         self.mode = 'normal'   # 'normal' or 'task'
+
+#     def set_mode(self, mode):
+#         self.mode = mode
+
+#     def hook(self, module, input, output):
+#         if self.mode == 'normal':
+#             return self._normal_hook(module, input, output)
+#         elif self.mode == 'task':
+#             return self._task_hook(module, input, output)
+#         # 其他情况不执行任何操作
+
+#     def _normal_hook(self, module, input, output):
+#         print("Normal hook logic")
+#         return output
+
+#     def _task_hook(self, module, input, output):
+#         print("Task hook logic")
+#         # 修改输出示例
+#         return output * 2
+
+# model = nn.Linear(10, 5)
+# dispatcher = Dispatcher()
+
+# # 只注册一个钩子
+# model.register_forward_hook(dispatcher.hook)
+
+# # 测试
+# x = torch.randn(1, 10)
+# dispatcher.set_mode('normal')
+# out = model(x)          # 打印 "Normal hook logic"
+
+# dispatcher.set_mode('task')
+# out = model(x)          # 打印 "Task hook logic"
+# import torch 
+# a=torch.inf
+# b=0.9
+# c=a+b
+# print(1/2 * c)
+# import os
+# from pathlib import Path
+# from modelscope import snapshot_download
+
+# # 先在线下载到 ModelScope 缓存
+# ms_image_reward_dir = snapshot_download("zai-org/ImageReward")
+# ms_bert_dir = snapshot_download("AI-ModelScope/bert-base-uncased")
+
+# # 给 bert 补一个可选空文件（防止 transformers 请求它时报错）
+# added = Path(ms_bert_dir) / "added_tokens.json"
+# if not added.exists():
+#     added.write_text("{}", encoding="utf-8")
+
+# repo_to_dir = {
+#     "THUDM/ImageReward": Path(ms_image_reward_dir),
+#     "bert-base-uncased": Path(ms_bert_dir),
+# }
+
+# import huggingface_hub
+# import huggingface_hub.file_download as fd
+# import transformers.utils.hub as tfhub
+
+# def _ms_hf_hub_download(repo_id, filename, *args, **kwargs):
+#     rid = repo_id.split("@")[0]
+#     if rid in repo_to_dir:
+#         p = repo_to_dir[rid] / filename.replace("\\", "/")
+#         if p.is_file():
+#             print(f"[ms-hit] {rid}/{filename} -> {p}")
+#             return str(p)
+#         # 可选文件兜底
+#         if rid == "bert-base-uncased" and filename == "added_tokens.json":
+#             return str(added)
+#         raise FileNotFoundError(f"Missing {rid}/{filename} in {repo_to_dir[rid]}")
+#     raise FileNotFoundError(f"Repo {rid} is not mapped to ModelScope")
+
+# huggingface_hub.hf_hub_download = _ms_hf_hub_download
+# fd.hf_hub_download = _ms_hf_hub_download
+# tfhub.hf_hub_download = _ms_hf_hub_download
+
+# # 关键：同时 patch 两个模块
+# import ImageReward.models.BLIP.blip as blip_mod
+# import ImageReward.models.BLIP.blip_pretrain as blip_pretrain_mod
+# from transformers import BertTokenizer
+
+# def init_tokenizer_local():
+#     tok = BertTokenizer.from_pretrained(ms_bert_dir, local_files_only=True)
+#     tok.add_special_tokens({'bos_token': '[DEC]'})
+#     tok.add_special_tokens({'additional_special_tokens': ['[ENC]']})
+#     tok.enc_token_id = tok.additional_special_tokens_ids[0]
+#     return tok
+
+# blip_mod.init_tokenizer = init_tokenizer_local
+# blip_pretrain_mod.init_tokenizer = init_tokenizer_local
+
+# # 再加载
+# import os
+# import torch
+# import ImageReward as RM
+# import ImageReward.utils as IRU
+# IRU.hf_hub_download = _ms_hf_hub_download
+# prompt = "a painting of an ocean with clouds and birds, day time, low depth field effect"
+# prompts = ["a painting of an ocean with clouds and birds, day time, low depth field effect","a serene seascape painting with drifting clouds and birds in the sky, bright daytime lighting, and a shallow depth-of-field effect"]
+# img_prefix = "assets/images"
+# generations = [f"{pic_id}.webp" for pic_id in range(1, 3)]
+# img_list = [os.path.join(img_prefix, img) for img in generations]
+# model = RM.load("ImageReward-v1.0")
+# # with torch.no_grad():
+# #     ranking, rewards = model.inference_rank(prompt, img_list)
+# #     # Print the result
+# #     print("\nPreference predictions:\n")
+# #     print(f"ranking = {ranking}")
+# #     print(f"rewards = {rewards}")
+# #     for index in range(len(img_list)):
+# #         score = model.score(prompt, img_list[index])
+# #         print(f"{generations[index]:>16s}: {score:.2f}")
+# rewds =  model.score(prompts,img_list)
+# print(rewds)
+# import json
+# import torch
+# import numpy as np
+# from pathlib import Path
+# def _to_jsonable(obj):
+#     if isinstance(obj, torch.Tensor):
+#         obj = obj.detach().cpu()
+#         return obj.item() if obj.numel() == 1 else obj.tolist()
+#     if isinstance(obj, np.ndarray):
+#         return obj.tolist()
+#     if isinstance(obj, np.generic):
+#         return obj.item()
+#     if isinstance(obj, dict):
+#         # 关键：把 key 转成 str，避免 tuple key 报错
+#         return {str(k): _to_jsonable(v) for k, v in obj.items()}
+#     if isinstance(obj, (list, tuple, set)):
+#         return [_to_jsonable(v) for v in obj]
+#     if obj is None or isinstance(obj, (str, int, float, bool)):
+#         return obj
+#     return str(obj)
+# payload = {"1": 1, "2": {(0,0): 0}}
+# out = Path("/home/gdf/prune_sd3/save_model/replay0.json")
+# out.parent.mkdir(parents=True, exist_ok=True)
+# payload = _to_jsonable(payload)
+# with out.open("w", encoding="utf-8") as f:
+#     json.dump(payload, f, ensure_ascii=False, indent=2)
+# import os 
+# p = os.path.join('/home/gdf/prune_sd3/save_model'+"/111")
+# print(p)
+# if  os.path.exists(p): # 如果存在这个路径进入，否则不进入
+#     print(111)
+# import torch 
+# noise = torch.randn(23) * float(0.004) * torch.rand(0.1).item()
+# print(noise)
+# import pandas as pd
+# TSV_FILE_PATH = "/home/gdf/prune_sd3/GCC3/Train_GCC-training_with_header.tsv"
+# def get_gcc3m(num_samples):
+#     try:
+#         df = pd.read_csv(TSV_FILE_PATH, sep='\t', encoding='utf-8')
+#         print(f"Successfully read TSV file: {TSV_FILE_PATH}")
+#         print(f"Total number of rows: {len(df)}")
+#         print(f"Column names: {list(df.columns)}")
+
+#         if 'caption' not in df.columns:
+#             raise KeyError("Column 'caption' not found in TSV.")
+
+#         n = num_samples
+#         prompts = df['caption'].dropna().sample(n=n, random_state=None).tolist()
+#         print(f"Randomly extracted {len(prompts)} prompts from GCC3M")
+
+#         return prompts
+
+#     except FileNotFoundError:
+#         print(f"Error: File {TSV_FILE_PATH} does not exist.")
+#         return []
+#     except Exception as e:
+#         print(f"Error occurred while reading the file: {str(e)}")
+#         return []
+# a = get_gcc3m(num_samples=50)
+# print(a)
+# def payload_to_pd(payload_item) :
+#     return {(int(x["block_idx"]), str(x["module_name"])): float(x["value"]) for x in payload_item["pd_action"]}
+
+# z= {
+#     "q_value": 0.8231,
+#     "pd_action": [
+#       {"block_idx": 0, "module_name": "attn.to_out.0", "value": 0.12},
+#       {"block_idx": 0, "module_name": "ff.net.2", "value": 0.08},
+#       {"block_idx": 0, "module_name": "ff_context.net.2", "value": 0.10},
+#     ]
+#   }
+# d= payload_to_pd(z)
+# print(d)
+# import torch
+
+# # 查看 PyTorch 内置的 NCCL 版本
+# if torch.cuda.is_available():
+#     print(f"PyTorch NCCL Version: {torch.cuda.nccl.version()}")
+# else:
+#     print("CUDA is not available.")
+# from modelscope import snapshot_download
+
+# model_dir = snapshot_download(
+#     "AI-ModelScope/stable-diffusion-xl-base-1.0",
+#     revision="v1.0.0",
+#     cache_dir="/root/autodl-tmp/models",
+# )
+
+# print(model_dir)
