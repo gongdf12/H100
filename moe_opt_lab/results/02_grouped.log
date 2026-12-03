@@ -1,0 +1,5 @@
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:00<00:00, 20.35it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:00<00:00, 19.70it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:00<00:00, 22.53it/s]
+[grouped] batch=5 seq=512 265.1 ms/iter  9655.1 tok/s  peak=54.6 GiB  kernels=6090 (<5us 1262)  losses=[14.55852, 13.454205, 13.41188]
+[grouped] max_batch_ok=8
+[out] /home/gdf/moe_opt_lab/results/e2e_standard_grouped.json
+DONE

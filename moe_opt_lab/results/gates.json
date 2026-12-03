@@ -1,0 +1,70 @@
+{
+ "gates": [
+  {
+   "gate": "G1a 专家GEMM数值一致",
+   "ok": true,
+   "detail": "grouped/pad 对 loop 的最大 maxdiff = 8.48e-03"
+  },
+  {
+   "gate": "G1b 注意力数值一致",
+   "ok": true,
+   "detail": "vs fp32 参考的最大 max-abs-diff = 3.91e-03"
+  },
+  {
+   "gate": "G2a 标准MoE训练一致",
+   "ok": true,
+   "detail": "hf=[14.563347, 13.45112, 13.410607] grouped=[14.565532, 13.451105, 13.405892] 最大差 4.72e-03"
+  },
+  {
+   "gate": "G2b LoRAMoE训练一致",
+   "ok": true,
+   "detail": "{'loop': [15.412856, 14.018186, 13.8099], 'grouped': [15.412856, 14.018828, 13.81342], 'pad': [15.412856, 14.020332, 13.814696]} 最大差 4.80e-03"
+  },
+  {
+   "gate": "G3 SDPA回退取证",
+   "ok": true,
+   "detail": "{\"baseline_uses_mem_efficient\": true, \"segmented_no_mem_efficient\": true, \"segmented_within_tol\": true, \"flex_no_mem_efficient\": true, \"flex_within_tol\": true, \"fa4_no_mem_efficient\": true, \"fa4_within_tol\": true}"
+  },
+  {
+   "gate": "G4 计时口径完整",
+   "ok": true,
+   "detail": "CUDA event + warmup/iters + 中位数 + GPU/dtype/seq/batch 均已落盘"
+  },
+  {
+   "gate": "G5 结果齐全",
+   "ok": true,
+   "detail": "6 个结果文件 + run_all.sh 齐全"
+  },
+  {
+   "gate": "G6 DeepSpeed ZeRO 通路",
+   "ok": true,
+   "detail": "ZeRO-2 world=2 每卡固定 27.31GiB 优化器在CPU same_init=True batch5 loss hf=14.5633 grouped=14.5603 差 3.00e-03"
+  }
+ ],
+ "claims": [
+  {
+   "声明": "标准 MoE：GroupedGeMM 把 tok/s 从 41.4 提到 95.2（2.30×）",
+   "本机实测": "1921.1 → 9686.2 tok/s（5.04×，batch=5 seq=512）",
+   "判定": "复现（机制一致，倍数更高）",
+   "证据": "单步 kernel 数 78079 → 6090；<5us kernel 48402 → 1262"
+  },
+  {
+   "声明": "标准 MoE：显存上限从 batch 5 提到 batch 8",
+   "本机实测": "hf=12 → grouped=12（seq=512，AdamW 全参，2 卡 ZeRO）",
+   "判定": "未复现",
+   "证据": "2 卡 DeepSpeed ZeRO-2(offload_optimizer=True) + AdamW 全参，每卡固定开销 27.31GiB（只剩 bf16 参数）；seq=512：hf 到 batch 12（峰值 66.29GiB），grouped 到 batch 12（峰值 66.14GiB）；每个 token 的激活 hf 6.11MB / grouped 6.23MB（每多一个 batch +3.06 / +3.12GiB），grouped 每 token 反而多 2.0%；要让上限从 5 涨到 8（同预算）每 token 得省 37.5%，实测只有 2.0%；预算归一：钉在 hf 刚好到 5 的 44.3GiB 上，grouped 到 5.1；两条实现保存下来给反向的中间张量是同一份 [tokens×top_k, hidden]，HF 的逐专家临时张量用完即释放，所以激活（和碎片）几乎相同 —— 5→8 那种量级的差异更可能来自把专家补齐到 capacity 的基线实现，而不是这一层；单卡 SGD 对照（02）：hf 上限 8 / grouped 8 —— 这一档测不出差别，梯度常驻卡上时峰值被\"参数 26.7 + 梯度 26.7 = 53.5GiB\"这个常量钉住，激活被整个盖住（batch 8 实测 55.3 ≈ 53.5+1.9）"
+  },
+  {
+   "声明": "LoRAMoE：Weight Pad 把 61.5 提到 117.6 tok/s（1.91×）",
+   "本机实测": "loop=11989.0 tok/s(1.00×)；grouped=22021.8 tok/s(1.84×)；pad=17910.9 tok/s(1.49×)（E=4, r=16, top_k=2, batch=4, seq=512）",
+   "判定": "部分复现",
+   "证据": "瓶颈是每层固定开销（sort/capacity/scatter）：均衡路由下 pad 用静态 capacity、与专家数无关；倾斜路由必须付一次 host 同步，收益被吃掉"
+  },
+  {
+   "声明": "注意力：blockwise hybrid mask 让 SDPA 回退 mem-efficient（慢 3.3×），改用 flash 路径修复",
+   "本机实测": "S=2048：sdpa+additive=0.749ms，segmented=0.354ms（2.11×），fa4=0.317ms（2.36×）",
+   "判定": "复现",
+   "证据": "kernel 取证：{\"baseline_uses_mem_efficient\": true, \"segmented_no_mem_efficient\": true, \"segmented_within_tol\": true, \"flex_no_mem_efficient\": true, \"flex_within_tol\": true, \"fa4_no_mem_efficient\": true, \"fa4_within_tol\": true}"
+  }
+ ]
+}

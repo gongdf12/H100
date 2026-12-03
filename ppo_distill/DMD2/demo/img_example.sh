@@ -1,0 +1,11 @@
+python /home/gdf/asychronous_decent_adam/distill/DMD2/demo/imagenet_example.py\
+ --checkpoint_path /home/gdf/asychronous_decent_adam/distill/DMD2/data_model_train/data/imagenet_gan_classifier_genloss3e-3_diffusion1000_lr2e-6_scratch/time_1759028037_seed10/checkpoint_model_118000/pytorch_model.bin \
+ --checkpoint1 /home/gdf/asychronous_decent_adam/distill/DMD2/data_model_train/data/point_model/pytorch_model.bin\
+ --eval_batch_size 48\
+  --resolution 48\
+ --label_dim 1000\
+ --sigma_max 80.0\
+ --sigma_min 0.02\
+ --seed 10\
+ --dataset_name 'imagenet'\
+ --conditioning_sigma 80.0

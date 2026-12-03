@@ -1,0 +1,221 @@
+{
+ "env": {
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "python": "3.13",
+  "gpu": "NVIDIA H100 PCIe",
+  "capability": "9.0",
+  "sm_count": 114,
+  "mem_gib": 79.2,
+  "cuda_visible_devices": "0,1",
+  "flash_attn_4": "4.0.0b39",
+  "nvidia_cutlass_dsl": "4.8.1",
+  "grouped_mm": true,
+  "flex_attention": true
+ },
+ "deepspeed": "0.20.0",
+ "world_size": 2,
+ "impl": "grouped",
+ "tiny": false,
+ "patched_layers": 24,
+ "trainable_params": 14315784192,
+ "optimizer": "AdamW(lr=0.0001, betas=(0.9,0.95), eps=1e-8)",
+ "zero": {
+  "stage": 2,
+  "offload_optimizer": true,
+  "offload_param": false
+ },
+ "same_init_across_ranks": true,
+ "fingerprint": [
+  -5053.823,
+  -32.878,
+  -9937.744
+ ],
+ "ballast_gib": 0.0,
+ "ballast_max_gib": 0.0,
+ "fixed_gib": 27.31,
+ "mem_after_wrap": {
+  "free_gib": 11.21,
+  "total_gib": 79.18,
+  "allocated_gib": 27.31,
+  "reserved_gib": 66.86
+ },
+ "sweeps": [
+  {
+   "seq": 512,
+   "rows": [
+    {
+     "batch": 2,
+     "ok": true,
+     "loss": 14.5635,
+     "peak_alloc_gib": 35.82,
+     "peak_reserved_gib": 39.8,
+     "fwd_peak_gib": 33.37,
+     "frag_gib": 3.98,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 3,
+     "ok": true,
+     "loss": 14.5457,
+     "peak_alloc_gib": 37.52,
+     "peak_reserved_gib": 43.93,
+     "fwd_peak_gib": 36.22,
+     "frag_gib": 6.41,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 4,
+     "ok": true,
+     "loss": 14.4476,
+     "peak_alloc_gib": 40.3,
+     "peak_reserved_gib": 44.0,
+     "fwd_peak_gib": 39.14,
+     "frag_gib": 3.7,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 5,
+     "ok": true,
+     "loss": 14.5603,
+     "peak_alloc_gib": 43.62,
+     "peak_reserved_gib": 47.0,
+     "fwd_peak_gib": 42.17,
+     "frag_gib": 3.38,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 6,
+     "ok": true,
+     "loss": 14.5416,
+     "peak_alloc_gib": 46.89,
+     "peak_reserved_gib": 50.3,
+     "fwd_peak_gib": 45.15,
+     "frag_gib": 3.41,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 7,
+     "ok": true,
+     "loss": 14.5618,
+     "peak_alloc_gib": 50.01,
+     "peak_reserved_gib": 53.64,
+     "fwd_peak_gib": 47.98,
+     "frag_gib": 3.63,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 8,
+     "ok": true,
+     "loss": 14.5594,
+     "peak_alloc_gib": 53.22,
+     "peak_reserved_gib": 56.66,
+     "fwd_peak_gib": 50.9,
+     "frag_gib": 3.44,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 10,
+     "ok": true,
+     "loss": 14.5084,
+     "peak_alloc_gib": 59.82,
+     "peak_reserved_gib": 63.27,
+     "fwd_peak_gib": 56.92,
+     "frag_gib": 3.45,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 12,
+     "ok": true,
+     "loss": 14.4851,
+     "peak_alloc_gib": 66.14,
+     "peak_reserved_gib": 69.62,
+     "fwd_peak_gib": 62.66,
+     "frag_gib": 3.48,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 16,
+     "ok": false,
+     "loss": null,
+     "peak_alloc_gib": 74.42,
+     "peak_reserved_gib": 74.63,
+     "fwd_peak_gib": null,
+     "frag_gib": 0.21,
+     "err": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 79.18 GiB of which 3.40 GiB is free. Inclu",
+     "phase": "fwd_bwd"
+    }
+   ],
+   "max_batch_ok": 12
+  },
+  {
+   "seq": 2048,
+   "rows": [
+    {
+     "batch": 2,
+     "ok": true,
+     "loss": 14.1379,
+     "peak_alloc_gib": 53.22,
+     "peak_reserved_gib": 56.66,
+     "fwd_peak_gib": 50.9,
+     "frag_gib": 3.44,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 3,
+     "ok": true,
+     "loss": 14.0649,
+     "peak_alloc_gib": 66.14,
+     "peak_reserved_gib": 69.62,
+     "fwd_peak_gib": 62.66,
+     "frag_gib": 3.48,
+     "err": null,
+     "phase": "fwd_bwd"
+    },
+    {
+     "batch": 4,
+     "ok": false,
+     "loss": null,
+     "peak_alloc_gib": 74.42,
+     "peak_reserved_gib": 74.63,
+     "fwd_peak_gib": null,
+     "frag_gib": 0.21,
+     "err": "OutOfMemoryError: CUDA out of memory. Tried to allocate 4.64 GiB. GPU 0 has a total capacity of 79.18 GiB of which 3.40 GiB is free. Inclu",
+     "phase": "fwd_bwd"
+    }
+   ],
+   "max_batch_ok": 3
+  }
+ ],
+ "calibration": {
+  "seq": 512,
+  "batch": 5,
+  "peak_fwd_bwd_gib": 43.62,
+  "peak_fwd_bwd_reserved_gib": 47.0,
+  "fwd_only_peak_gib": 42.17,
+  "peak_full_step_gib": 43.62,
+  "peak_full_step_reserved_gib": 47.0,
+  "step_overhead_gib": 0.0,
+  "ms_full_step_median": 90485.5,
+  "loss": 14.5631,
+  "note": "step 的暂存与 batch 无关，所以扫描点的 fwd+bwd 峰值 + 本差值 = 真实训练峰值"
+ },
+ "time": {
+  "seq": 512,
+  "batch": 5,
+  "iters": 1,
+  "ms_median": 90485.5,
+  "tokens_per_s": 28.3,
+  "note": "含 CPU offload 的参数更新；与 02 的单卡 SGD 口径不同"
+ }
+}

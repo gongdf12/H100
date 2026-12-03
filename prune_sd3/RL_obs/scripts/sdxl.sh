@@ -1,0 +1,29 @@
+python  /home/gdf/prune_sd3/RL_obs/lib/sdxl_main.py \
+    --model_path /home/gdf/.cache/modelscope/hub/models/AI-ModelScope/stable-diffusion-xl-base-1.0 \
+    --model_family "sdxl" \
+    --concept_path "/home/gdf/prune_sd3/save_model/concept_attribution.pt" \
+    --output_dir "/home/gdf/prune_sd3/save_model/sdxl_cat" \
+    --device "cuda:0" \
+    --json_path /home/gdf/prune_sd3/save_model/sdxl_cat \
+    --minlayer 0 \
+    --norm_dataset gcc3m \
+    --task_dataset task_aware_cat \
+    --seed 24432 \
+    --timestep_weight_strategy log_decrease \
+    --timestep_min_weight 0.8 \
+    --timestep_max_weight 1.2 \
+    --batch_size 4 \
+    --height 1024 \
+    --width 1024 \
+    --num_inference_steps 6 \
+    --guidance_scale 7.0 \
+    --num_pruned_groups 4 \
+    --num_samples 5 \
+    --sparsity_ratio 0.1 \
+    --sparsity_type rl_structured \
+    --save_pipeline  \
+    --concept_n_est 1 \
+    --concept_fused_alpha 0.5 \
+    --concept_fused_beta  0.5 \
+    --concept_mode both \
+   

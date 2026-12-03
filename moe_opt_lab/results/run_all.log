@@ -1,0 +1,120 @@
+nohup: ignoring input
+=== [00] 环境与能力探测 ===
+[env] NVIDIA H100 PCIe SM9.0 torch=2.9.1+cu128 cuda=12.8
+[env] grouped_mm=True flex_attention=True flash_attn_4=4.0.0b39
+[sdpa] causal_bool_mask           buckets={'flash': 0, 'mem_efficient': 1, 'math': 0, 'other': 3} top=fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAtten
+[sdpa] is_causal                  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 0} top=void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits
+[sdpa] blockwise_additive_mask    buckets={'flash': 0, 'mem_efficient': 1, 'math': 0, 'other': 4} top=fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAtten
+[out] /home/gdf/moe_opt_lab/results/env.json
+=== [01] E×r 交叉点微基准 ===
+[imbalanced] E=  2 r=  8 skew=1.00 loop=0.615ms grouped=0.532ms pad=0.793ms maxdiff(pad)=0.0000
+[imbalanced] E=  2 r= 16 skew=1.00 loop=0.615ms grouped=0.529ms pad=0.783ms maxdiff(pad)=0.0000
+[imbalanced] E=  2 r= 32 skew=1.00 loop=0.612ms grouped=0.532ms pad=0.794ms maxdiff(pad)=0.0000
+[imbalanced] E=  2 r= 64 skew=1.00 loop=0.602ms grouped=0.492ms pad=0.780ms maxdiff(pad)=0.0000
+[imbalanced] E=  2 r=128 skew=1.00 loop=0.601ms grouped=0.490ms pad=0.784ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r=  8 skew=1.93 loop=1.126ms grouped=0.531ms pad=0.830ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r= 16 skew=1.93 loop=1.122ms grouped=0.531ms pad=0.832ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r= 32 skew=1.93 loop=1.126ms grouped=0.529ms pad=0.829ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r= 64 skew=1.93 loop=1.108ms grouped=0.491ms pad=0.833ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r=128 skew=1.93 loop=1.115ms grouped=0.491ms pad=0.835ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r=  8 skew=3.09 loop=2.098ms grouped=0.529ms pad=1.021ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r= 16 skew=3.09 loop=2.102ms grouped=0.529ms pad=1.014ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r= 32 skew=3.09 loop=2.097ms grouped=0.528ms pad=1.021ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r= 64 skew=3.09 loop=2.090ms grouped=0.493ms pad=1.019ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r=128 skew=3.09 loop=2.093ms grouped=0.492ms pad=1.029ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r=  8 skew=4.28 loop=4.065ms grouped=0.530ms pad=1.223ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r= 16 skew=4.28 loop=4.064ms grouped=0.528ms pad=1.224ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r= 32 skew=4.28 loop=4.073ms grouped=0.529ms pad=1.226ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r= 64 skew=4.28 loop=4.026ms grouped=0.487ms pad=1.224ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r=128 skew=4.28 loop=4.026ms grouped=0.490ms pad=1.244ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r=  8 skew=6.20 loop=10.984ms grouped=0.442ms pad=1.493ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r= 16 skew=6.20 loop=9.332ms grouped=0.441ms pad=1.496ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r= 32 skew=6.20 loop=9.474ms grouped=0.448ms pad=1.495ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r= 64 skew=6.20 loop=9.527ms grouped=0.415ms pad=1.497ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r=128 skew=6.20 loop=9.380ms grouped=0.426ms pad=1.689ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r=  8 skew=1.00 loop=0.487ms grouped=0.405ms pad=0.587ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r= 16 skew=1.00 loop=0.490ms grouped=0.408ms pad=0.585ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r= 32 skew=1.00 loop=0.487ms grouped=0.404ms pad=0.585ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r= 64 skew=1.00 loop=0.487ms grouped=0.375ms pad=0.585ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r=128 skew=1.00 loop=0.482ms grouped=0.376ms pad=0.585ms maxdiff(pad)=0.0000
+[balanced  ] E=  4 r=  8 skew=1.02 loop=0.860ms grouped=0.406ms pad=0.585ms maxdiff(pad)=0.0025
+[balanced  ] E=  4 r= 16 skew=1.02 loop=0.858ms grouped=0.406ms pad=0.601ms maxdiff(pad)=0.0023
+[balanced  ] E=  4 r= 32 skew=1.02 loop=0.868ms grouped=0.408ms pad=0.591ms maxdiff(pad)=0.0036
+[balanced  ] E=  4 r= 64 skew=1.02 loop=0.868ms grouped=0.380ms pad=0.591ms maxdiff(pad)=0.0048
+[balanced  ] E=  4 r=128 skew=1.02 loop=0.861ms grouped=0.380ms pad=0.595ms maxdiff(pad)=0.0083
+[balanced  ] E=  8 r=  8 skew=1.06 loop=1.648ms grouped=0.406ms pad=0.591ms maxdiff(pad)=0.0021
+[balanced  ] E=  8 r= 16 skew=1.06 loop=1.633ms grouped=0.406ms pad=0.591ms maxdiff(pad)=0.0031
+[balanced  ] E=  8 r= 32 skew=1.06 loop=1.653ms grouped=0.406ms pad=0.586ms maxdiff(pad)=0.0036
+[balanced  ] E=  8 r= 64 skew=1.06 loop=1.621ms grouped=0.379ms pad=0.587ms maxdiff(pad)=0.0054
+[balanced  ] E=  8 r=128 skew=1.06 loop=1.621ms grouped=0.383ms pad=0.588ms maxdiff(pad)=0.0072
+[balanced  ] E= 16 r=  8 skew=1.12 loop=3.236ms grouped=0.409ms pad=0.595ms maxdiff(pad)=0.0018
+[balanced  ] E= 16 r= 16 skew=1.12 loop=3.180ms grouped=0.406ms pad=0.586ms maxdiff(pad)=0.0027
+[balanced  ] E= 16 r= 32 skew=1.12 loop=3.183ms grouped=0.411ms pad=0.593ms maxdiff(pad)=0.0039
+[balanced  ] E= 16 r= 64 skew=1.12 loop=3.214ms grouped=0.381ms pad=0.586ms maxdiff(pad)=0.0061
+[balanced  ] E= 16 r=128 skew=1.12 loop=3.207ms grouped=0.385ms pad=0.595ms maxdiff(pad)=0.0085
+[balanced  ] E= 60 r=  8 skew=1.27 loop=11.611ms grouped=0.435ms pad=0.582ms maxdiff(pad)=0.0020
+[balanced  ] E= 60 r= 16 skew=1.27 loop=11.277ms grouped=0.438ms pad=0.582ms maxdiff(pad)=0.0030
+[balanced  ] E= 60 r= 32 skew=1.27 loop=11.440ms grouped=0.442ms pad=0.585ms maxdiff(pad)=0.0036
+[balanced  ] E= 60 r= 64 skew=1.27 loop=11.420ms grouped=0.415ms pad=0.584ms maxdiff(pad)=0.0049
+[balanced  ] E= 60 r=128 skew=1.27 loop=11.397ms grouped=0.425ms pad=0.583ms maxdiff(pad)=0.0069
+[单点 E=4 r=16 imbalanced] loop=1.122ms pad=1.35x grouped=2.11x winner=grouped drop=0.000
+[单点 E=4 r=16 balanced  ] loop=0.858ms pad=1.43x grouped=2.12x winner=grouped drop=0.000
+[out] /home/gdf/moe_opt_lab/results/moe_microbench.json
+=== [02] 标准 MoE 端到端：HF 逐专家 ===
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:00<00:00, 20.30it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:00<00:00, 19.69it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:00<00:00, 22.43it/s]
+[hf] batch=5 seq=512 1346.2 ms/iter  1901.6 tok/s  peak=54.6 GiB  kernels=78131 (<5us 48432)  losses=[14.563347, 13.456669, 13.410402]
+[hf] max_batch_ok=8
+[out] /home/gdf/moe_opt_lab/results/e2e_standard_hf.json
+=== [02] 标准 MoE 端到端：Grouped GEMM ===
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:00<00:00, 20.44it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:00<00:00, 19.87it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:00<00:00, 22.65it/s]
+[grouped] batch=5 seq=512 266.0 ms/iter  9624.0 tok/s  peak=54.6 GiB  kernels=6090 (<5us 1262)  losses=[14.558863, 13.454144, 13.412063]
+[grouped] max_batch_ok=8
+[out] /home/gdf/moe_opt_lab/results/e2e_standard_grouped.json
+=== [03] LoRAMoE 端到端：loop / grouped / pad ===
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:00<00:00, 20.14it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:00<00:00, 19.58it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:00<00:00, 22.32it/s]
+[loop    ] 169.9 ms/iter  12053.1 tok/s  peak=12.2 GiB  losses=[15.412856, 14.020528, 13.812637]  drop=0.000
+[grouped ] 93.7 ms/iter  21867.8 tok/s  peak=12.2 GiB  losses=[15.412856, 14.021734, 13.811531]  drop=0.000
+[pad     ] 113.8 ms/iter  17991.9 tok/s  peak=12.8 GiB  losses=[15.412856, 14.021631, 13.811917]  drop=0.000
+[ratio vs loop] loop     1.00x
+[ratio vs loop] grouped  1.81x
+[ratio vs loop] pad      1.49x
+[out] /home/gdf/moe_opt_lab/results/e2e_lora_moe.json
+=== [04] 注意力四条路径 ===
+[S=1024] blocks=[256, 256, 256, 256] prefix_blocks=1 B=2 H=16 D=128
+/home/gdf/moe_opt_lab/.venv/lib/python3.13/site-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2300: UserWarning: Argument aux_data (position 17) cannot be converted to a JitArgument for function 'cutlass___call___flash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_None_00883'. Its type `<class 'flash_attn.cute.utils.AuxData'>` is not supported. If the value is known at compile time, annotate it: `aux_data: Constexpr`. Otherwise, implement the `JitArgument` or `DynamicExpression` protocol for type `<class 'flash_attn.cute.utils.AuxData'>`, or register a custom argument adapter.
+  exe_args, func_types, adapted_args = self.generate_mlir_function_types(
+  sdpa_additive              0.230 ms  peak+0.01 GiB  diff=0.00390625  buckets={'flash': 0, 'mem_efficient': 1, 'math': 0, 'other': 4}
+  sdpa_is_causal             0.072 ms  peak+0.01 GiB  diff=None  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 0}
+  segmented                  0.272 ms  peak+0.03 GiB  diff=0.00390625  buckets={'flash': 7, 'mem_efficient': 0, 'math': 0, 'other': 4}
+  sdpa_causal_single         0.071 ms  peak+0.01 GiB  diff=None  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 0}
+  flex                       0.182 ms  peak+0.01 GiB  diff=0.00390625  buckets={'flash': 0, 'mem_efficient': 0, 'math': 0, 'other': 1}
+  fa4                        0.200 ms  peak+0.03 GiB  diff=0.00390625  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 3}
+[S=2048] blocks=[512, 512, 512, 512] prefix_blocks=1 B=2 H=16 D=128
+  sdpa_additive              0.759 ms  peak+0.02 GiB  diff=0.00390625  buckets={'flash': 0, 'mem_efficient': 1, 'math': 0, 'other': 4}
+  sdpa_is_causal             0.223 ms  peak+0.02 GiB  diff=None  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 0}
+  segmented                  0.347 ms  peak+0.02 GiB  diff=0.00390625  buckets={'flash': 4, 'mem_efficient': 0, 'math': 0, 'other': 4}
+  sdpa_causal_single         0.217 ms  peak+0.02 GiB  diff=None  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 0}
+  flex                       0.185 ms  peak+0.02 GiB  diff=0.00390625  buckets={'flash': 0, 'mem_efficient': 0, 'math': 0, 'other': 1}
+  fa4                        0.319 ms  peak+0.06 GiB  diff=0.00390625  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 3}
+[check] baseline_uses_mem_efficient = True
+[check] segmented_no_mem_efficient = True
+[check] segmented_within_tol = True
+[check] flex_no_mem_efficient = True
+[check] flex_within_tol = True
+[check] fa4_no_mem_efficient = True
+[check] fa4_within_tol = True
+[out] /home/gdf/moe_opt_lab/results/attn.json
+=== [05] 汇总与验收门 ===
+[gate] G1a 专家GEMM数值一致           True  grouped/pad 对 loop 的最大 maxdiff = 8.48e-03
+[gate] G1b 注意力数值一致              True  vs fp32 参考的最大 max-abs-diff = 3.91e-03
+[gate] G2a 标准MoE训练一致            True  hf=[14.563347, 13.456669, 13.410402] grouped=[14.558863, 13.454144, 13.412063] 最大差 4.48e-03
+[gate] G2b LoRAMoE训练一致          True  {'loop': [15.412856, 14.020528, 13.812637], 'grouped': [15.412856, 14.021734, 13.811531], 'pad': [15.412856, 14.021631, 
+[gate] G3 SDPA回退取证              True  {"baseline_uses_mem_efficient": true, "segmented_no_mem_efficient": true, "segmented_within_tol": true, "flex_no_mem_eff
+[gate] G4 计时口径完整                True  CUDA event + warmup/iters + 中位数 + GPU/dtype/seq/batch 均已落盘
+[gate] G5 结果齐全                  True  6 个结果文件 + run_all.sh 齐全
+[claim] 复现（机制一致，倍数更高）    1901.6 → 9624.0 tok/s（5.06×，batch=5 seq=512）
+[claim] 未复现              max_batch_ok hf=8 grouped=8（80GiB、bf16+SGD）
+[claim] 部分复现             loop=12053.1 tok/s(1.00×)；grouped=21867.8 tok/s(1.81×)；pad=17991.9 tok/s(1.49×)（E=4, r=16, top_k=2, 
+[claim] 复现               S=2048：sdpa+additive=0.759ms，segmented=0.347ms（2.19×），fa4=0.319ms（2.38×）
+[out] /home/gdf/moe_opt_lab/results/REPORT.md , /home/gdf/moe_opt_lab/README.md
+=== 完成：结果在 results/ ===

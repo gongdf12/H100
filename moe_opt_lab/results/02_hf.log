@@ -1,0 +1,4 @@
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:00<00:00, 20.36it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:00<00:00, 19.78it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:00<00:00, 22.57it/s]
+[hf] batch=5 seq=512 1344.1 ms/iter  1904.6 tok/s  peak=54.6 GiB  kernels=78028 (<5us 48367)  losses=[14.563347, 13.450608, 13.410462]
+[hf] max_batch_ok=8
+[out] /home/gdf/moe_opt_lab/results/e2e_standard_hf.json

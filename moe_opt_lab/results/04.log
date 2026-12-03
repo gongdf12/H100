@@ -1,0 +1,27 @@
+nohup: ignoring input
+[S=1024] blocks=[256, 256, 256, 256] prefix_blocks=1 B=2 H=16 D=128
+/home/gdf/moe_opt_lab/.venv/lib/python3.13/site-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2300: UserWarning: Argument aux_data (position 17) cannot be converted to a JitArgument for function 'cutlass___call___flash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_None_00883'. Its type `<class 'flash_attn.cute.utils.AuxData'>` is not supported. If the value is known at compile time, annotate it: `aux_data: Constexpr`. Otherwise, implement the `JitArgument` or `DynamicExpression` protocol for type `<class 'flash_attn.cute.utils.AuxData'>`, or register a custom argument adapter.
+  exe_args, func_types, adapted_args = self.generate_mlir_function_types(
+  sdpa_additive              0.232 ms  peak+0.01 GiB  diff=0.00390625  buckets={'flash': 0, 'mem_efficient': 1, 'math': 0, 'other': 4}
+  sdpa_is_causal             0.072 ms  peak+0.01 GiB  diff=None  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 0}
+  segmented                  0.276 ms  peak+0.03 GiB  diff=0.00390625  buckets={'flash': 7, 'mem_efficient': 0, 'math': 0, 'other': 4}
+  sdpa_causal_single         0.072 ms  peak+0.01 GiB  diff=None  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 0}
+  flex                       0.172 ms  peak+0.01 GiB  diff=0.00390625  buckets={'flash': 0, 'mem_efficient': 0, 'math': 0, 'other': 1}
+  fa4                        0.213 ms  peak+0.03 GiB  diff=0.00390625  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 3}
+[S=2048] blocks=[512, 512, 512, 512] prefix_blocks=1 B=2 H=16 D=128
+/home/gdf/moe_opt_lab/.venv/lib/python3.13/site-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2300: UserWarning: Argument aux_data (position 17) cannot be converted to a JitArgument for function 'cutlass___call___flash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_None_00883'. Its type `<class 'flash_attn.cute.utils.AuxData'>` is not supported. If the value is known at compile time, annotate it: `aux_data: Constexpr`. Otherwise, implement the `JitArgument` or `DynamicExpression` protocol for type `<class 'flash_attn.cute.utils.AuxData'>`, or register a custom argument adapter.
+  exe_args, func_types, adapted_args = self.generate_mlir_function_types(
+  sdpa_additive              0.743 ms  peak+0.02 GiB  diff=0.00390625  buckets={'flash': 0, 'mem_efficient': 1, 'math': 0, 'other': 4}
+  sdpa_is_causal             0.220 ms  peak+0.02 GiB  diff=None  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 0}
+  segmented                  0.347 ms  peak+0.02 GiB  diff=0.00390625  buckets={'flash': 4, 'mem_efficient': 0, 'math': 0, 'other': 4}
+  sdpa_causal_single         0.217 ms  peak+0.02 GiB  diff=None  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 0}
+  flex                       0.190 ms  peak+0.02 GiB  diff=0.00390625  buckets={'flash': 0, 'mem_efficient': 0, 'math': 0, 'other': 1}
+  fa4                        0.315 ms  peak+0.06 GiB  diff=0.00390625  buckets={'flash': 1, 'mem_efficient': 0, 'math': 0, 'other': 3}
+[check] baseline_uses_mem_efficient = True
+[check] segmented_no_mem_efficient = True
+[check] segmented_within_tol = True
+[check] flex_no_mem_efficient = True
+[check] flex_within_tol = True
+[check] fa4_no_mem_efficient = True
+[check] fa4_within_tol = True
+[out] /home/gdf/moe_opt_lab/results/attn.json

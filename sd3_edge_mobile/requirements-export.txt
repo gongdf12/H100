@@ -1,0 +1,28 @@
+# ============================================================
+#  host 侧导出 / 量化工具链
+#  与 /home/gdf/prune_sd3 的主环境共用（torch / diffusers / transformers 已装）
+#  安装:  pip install -r requirements-export.txt
+# ============================================================
+# ONNX 导出 + 4bit 量化（MatMulNBits）
+onnx>=1.17
+# 4bit(MatMulNBits) 需要 >=1.20；Android 端 AAR 也要 >=1.20
+onnxruntime>=1.20
+onnxscript>=0.2.0
+onnxsim>=0.4.36
+
+# 模型反序列化 / 权重落盘
+safetensors>=0.4.3
+numpy>=1.26,<3
+
+# 与主仓库保持一致
+torch>=2.4
+diffusers>=0.31
+transformers>=4.44
+
+# 校验 / 出图
+pillow>=10.0
+# scripts/10_tokenizer_parity.py 复刻 CLIP 的正则（Python 的 re 不支持 \p{L}）
+regex>=2023.0
+# CLIPTokenizer 的 basic_clean 依赖 ftfy（仅 host 端比对需要，端上是 Kotlin 自实现）
+ftfy>=6.1
+

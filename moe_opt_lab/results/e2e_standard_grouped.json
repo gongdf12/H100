@@ -1,0 +1,134 @@
+{
+ "env": {
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "python": "3.13",
+  "gpu": "NVIDIA H100 PCIe",
+  "capability": "9.0",
+  "sm_count": 114,
+  "mem_gib": 79.2,
+  "cuda_visible_devices": "1",
+  "flash_attn_4": "4.0.0b39",
+  "nvidia_cutlass_dsl": "4.8.1",
+  "grouped_mm": true,
+  "flex_attention": false
+ },
+ "impl": "grouped",
+ "patched_layers": 24,
+ "batch": 5,
+ "seq": 512,
+ "tokens_per_iter": 2560,
+ "trainable_params": 14315784192,
+ "ms_per_iter_median": 264.2928924560547,
+ "ms_per_iter_p10": 263.9606018066406,
+ "ms_per_iter_p90": 265.253662109375,
+ "tokens_per_s": 9686.223402415802,
+ "peak_mem_gib": 54.59856939315796,
+ "first3_losses": [
+  14.565532,
+  13.451105,
+  13.405892
+ ],
+ "warmup": 3,
+ "iters": 20,
+ "kernel_stats": {
+  "total_kernels": 6090,
+  "kernels_under_5us": 1262,
+  "cuda_total_us": 253268.50600000043,
+  "top": [
+   {
+    "kernel": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(a",
+    "calls": 684,
+    "cuda_us": 49799.1
+   },
+   {
+    "kernel": "_ZN7cutlass13device_kernelIN2at4cuda6detail25enable_3x_kernel_for_sm9xINS_4gemm6",
+    "calls": 48,
+    "cuda_us": 21519.6
+   },
+   {
+    "kernel": "_ZN7cutlass13device_kernelIN2at4cuda6detail25enable_3x_kernel_for_sm9xINS_4gemm6",
+    "calls": 48,
+    "cuda_us": 19488.5
+   },
+   {
+    "kernel": "_ZN7cutlass13device_kernelIN2at4cuda6detail25enable_3x_kernel_for_sm9xINS_4gemm6",
+    "calls": 48,
+    "cuda_us": 18702.4
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<a",
+    "calls": 434,
+    "cuda_us": 13492.5
+   },
+   {
+    "kernel": "nvjet_tst_192x128_64x5_1x2_h_bz_coopB_NNT",
+    "calls": 145,
+    "cuda_us": 13234.7
+   },
+   {
+    "kernel": "void at::native::indexFuncLargeIndex<c10::BFloat16, long, unsigned int, 2, 2, -2",
+    "calls": 48,
+    "cuda_us": 10972.2
+   },
+   {
+    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::BinaryFunctor<c10:",
+    "calls": 193,
+    "cuda_us": 6537.8
+   },
+   {
+    "kernel": "nvjet_tst_192x192_64x3_1x2_h_bz_coopB_NTN",
+    "calls": 48,
+    "cuda_us": 6014.1
+   },
+   {
+    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c1",
+    "calls": 360,
+    "cuda_us": 5766.4
+   }
+  ]
+ },
+ "batch_scan": [
+  {
+   "batch": 1,
+   "ok": true,
+   "peak_mem_gib": 53.64
+  },
+  {
+   "batch": 2,
+   "ok": true,
+   "peak_mem_gib": 53.88
+  },
+  {
+   "batch": 3,
+   "ok": true,
+   "peak_mem_gib": 54.12
+  },
+  {
+   "batch": 4,
+   "ok": true,
+   "peak_mem_gib": 54.36
+  },
+  {
+   "batch": 5,
+   "ok": true,
+   "peak_mem_gib": 54.6
+  },
+  {
+   "batch": 6,
+   "ok": true,
+   "peak_mem_gib": 54.84
+  },
+  {
+   "batch": 7,
+   "ok": true,
+   "peak_mem_gib": 55.11
+  },
+  {
+   "batch": 8,
+   "ok": true,
+   "peak_mem_gib": 55.36
+  }
+ ],
+ "max_batch_ok": 8
+}

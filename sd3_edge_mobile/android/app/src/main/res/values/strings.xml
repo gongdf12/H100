@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">SD3 Edge (INT4)</string>
+    <string name="prompt_hint">输入 prompt</string>
+    <string name="generate">生成</string>
+    <string name="default_prompt">a photo of a cat, cinematic lighting</string>
+    <string name="status_idle">就绪</string>
+</resources>

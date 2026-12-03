@@ -1,0 +1,77 @@
+{
+  "_comment": "SD3-medium diff-pruning(0.45) -> Android INT4(W4A16) 部署口径。所有数值均从源码/模型实测得出，改这里即可全链路生效。",
+
+  "source": {
+    "pruned_pt": "/home/gdf/prune_sd3/save_model/diff_prun/pruned_model_0.45.pt",
+    "base_pipeline": "/home/gdf/prune_sd3/sd3-medium-diffusers",
+    "calib_dataset": "/home/gdf/prune_sd3/local_dataset"
+  },
+
+  "export": {
+    "resolution": 512,
+    "vae_scale_factor": 8,
+    "latent_channels": 16,
+    "patch_size": 2,
+    "opset": 17,
+    "exporter": "ts",
+    "transformer_dtype": "fp32",
+    "dynamic_batch": true,
+    "dynamic_hw": false,
+    "gemm_to_matmul_transformer": true,
+    "gemm_to_matmul_text_encoder": true,
+    "max_sequence_length": 256,
+    "_seq_note": "⚠ 必须与 diffusers StableDiffusion3Pipeline 的默认 max_sequence_length=256 一致。实测 77 时 embed 只有 (1,154,4096)，而 pipeline 是 (1,333,4096)=77(CLIP)+256(T5)，端到端 PSNR 直接从 ~40dB 掉到 22dB",
+    "_gemm_note": "transformer 里 53 个 Gemm = adaLN 调制层(norm1/norm1_context/norm_out 的 linear，输入是 2D 的 temb) + timestep_embedder MLP；合计约 0.30B 参数(0.6GB fp32)，必须改写成 MatMul+Add 才能吃到 4bit"
+  },
+
+  "quant": {
+    "mode": "int4",
+    "block_size": 64,
+    "is_symmetric": true,
+    "accuracy_level": 4,
+    "algo": "rtn",
+    "quantize_gather": false,
+    "_gather_note": "CPU EP 对 GatherBlockQuantized 支持不稳（NNAPI/QNN 更无），且 T5 词表只占 2.8%，关掉更稳",
+    "transformer_exclude": [
+      "proj_out",
+      "context_embedder",
+      "time_text_embed",
+      "pos_embed"
+    ],
+    "text_encoder_exclude": [],
+    "vae": "fp32",
+    "_vae_note": "实测：fp16 图在 ORT-CPU 上每个 Conv/GroupNorm 都会插 Cast，512x512 解码从 ~2s 退化到 10min+（fp16 Conv 无原生 kernel），而 fp32 只多 95MB。所以默认 fp32；要省内存请改 int8（quantize_int8_dynamic），别用 fp16"
+  },
+
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 4.5,
+    "shift": 3.0,
+    "num_train_timesteps": 1000,
+    "sigma_max": 1.0,
+    "sigma_min": 0.001
+  },
+
+  "vae": {
+    "scaling_factor": 1.5305,
+    "shift_factor": 0.0609
+  },
+
+  "text_encoder": {
+    "clip_l_hidden": 768,
+    "clip_g_hidden": 1280,
+    "t5_hidden": 4096,
+    "joint_attention_dim": 4096,
+    "pooled_projection_dim": 2048,
+    "tokenizer_max_length": 77,
+    "t5_mode": "xxl",
+    "t5_precision": "int4"
+  },
+
+  "android": {
+    "package_name": "com.gdf.sd3edge",
+    "ort_version": "1.20.0",
+    "intra_op_threads": 4,
+    "use_nnapi": false
+  }
+}

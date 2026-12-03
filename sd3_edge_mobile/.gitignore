@@ -1,0 +1,11 @@
+out/
+__pycache__/
+*.pyc
+nohup.out
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/
+*.iml
+.idea/

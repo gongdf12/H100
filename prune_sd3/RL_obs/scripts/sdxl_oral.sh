@@ -1,0 +1,21 @@
+python /home/gdf/prune_sd3/RL_obs/lib/sdxl_oral_main.py \
+    --model_path /data/gdf/model_image/modelscope_models/sdxl \
+    --device cuda:1 \
+    --sparsity_type structured \
+    --sparsity_ratio 0.51 \
+    --dataset gcc3m \
+    --minlayer 0 \
+    --num_samples 50 \
+    --num_inference_steps 25 \
+    --guidance_scale 7.0 \
+    --save_model /home/gdf/prune_sd3/save_model/oral_sdxl \
+    --num_pruned_groups 4  \
+    --percdamp 0.01 \
+    --timestep_weight_strategy log_decrease \
+    --timestep_min_weight 0.8 \
+    --timestep_max_weight 1.2 \
+    --batch_size 4 \
+    --seed 24432 \
+    --height 1024 \
+    --width 1024 \
+    --demo_evaluate 

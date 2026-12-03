@@ -1,0 +1,54 @@
+nohup: ignoring input
+[imbalanced] E=  2 r=  8 skew=1.00 loop=0.481ms grouped=0.403ms pad=0.722ms maxdiff(pad)=0.0000
+[imbalanced] E=  2 r= 16 skew=1.00 loop=0.479ms grouped=0.398ms pad=0.718ms maxdiff(pad)=0.0000
+[imbalanced] E=  2 r= 32 skew=1.00 loop=0.478ms grouped=0.398ms pad=0.717ms maxdiff(pad)=0.0000
+[imbalanced] E=  2 r= 64 skew=1.00 loop=0.472ms grouped=0.370ms pad=0.717ms maxdiff(pad)=0.0000
+[imbalanced] E=  2 r=128 skew=1.00 loop=0.473ms grouped=0.374ms pad=0.717ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r=  8 skew=1.93 loop=0.871ms grouped=0.401ms pad=0.880ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r= 16 skew=1.93 loop=0.875ms grouped=0.401ms pad=0.877ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r= 32 skew=1.93 loop=0.871ms grouped=0.401ms pad=0.879ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r= 64 skew=1.93 loop=0.862ms grouped=0.373ms pad=0.876ms maxdiff(pad)=0.0000
+[imbalanced] E=  4 r=128 skew=1.93 loop=0.865ms grouped=0.375ms pad=0.903ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r=  8 skew=3.09 loop=1.600ms grouped=0.401ms pad=1.123ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r= 16 skew=3.09 loop=1.599ms grouped=0.400ms pad=1.121ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r= 32 skew=3.09 loop=1.599ms grouped=0.400ms pad=1.125ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r= 64 skew=3.09 loop=1.594ms grouped=0.373ms pad=1.119ms maxdiff(pad)=0.0000
+[imbalanced] E=  8 r=128 skew=3.09 loop=1.590ms grouped=0.378ms pad=1.131ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r=  8 skew=4.28 loop=3.071ms grouped=0.404ms pad=1.369ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r= 16 skew=4.28 loop=3.057ms grouped=0.403ms pad=1.367ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r= 32 skew=4.28 loop=3.065ms grouped=0.403ms pad=1.365ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r= 64 skew=4.28 loop=3.061ms grouped=0.379ms pad=1.367ms maxdiff(pad)=0.0000
+[imbalanced] E= 16 r=128 skew=4.28 loop=3.068ms grouped=0.383ms pad=1.383ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r=  8 skew=6.20 loop=9.239ms grouped=0.437ms pad=1.785ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r= 16 skew=6.20 loop=9.249ms grouped=0.434ms pad=1.777ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r= 32 skew=6.20 loop=9.240ms grouped=0.447ms pad=1.777ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r= 64 skew=6.20 loop=9.213ms grouped=0.416ms pad=1.778ms maxdiff(pad)=0.0000
+[imbalanced] E= 60 r=128 skew=6.20 loop=9.237ms grouped=0.422ms pad=2.027ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r=  8 skew=1.00 loop=0.482ms grouped=0.400ms pad=0.698ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r= 16 skew=1.00 loop=0.480ms grouped=0.400ms pad=0.698ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r= 32 skew=1.00 loop=0.482ms grouped=0.399ms pad=0.700ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r= 64 skew=1.00 loop=0.477ms grouped=0.373ms pad=0.698ms maxdiff(pad)=0.0000
+[balanced  ] E=  2 r=128 skew=1.00 loop=0.477ms grouped=0.373ms pad=0.697ms maxdiff(pad)=0.0000
+[balanced  ] E=  4 r=  8 skew=1.02 loop=0.842ms grouped=0.401ms pad=0.697ms maxdiff(pad)=0.0025
+[balanced  ] E=  4 r= 16 skew=1.02 loop=0.840ms grouped=0.400ms pad=0.698ms maxdiff(pad)=0.0023
+[balanced  ] E=  4 r= 32 skew=1.02 loop=0.839ms grouped=0.399ms pad=0.697ms maxdiff(pad)=0.0036
+[balanced  ] E=  4 r= 64 skew=1.02 loop=0.836ms grouped=0.374ms pad=0.699ms maxdiff(pad)=0.0048
+[balanced  ] E=  4 r=128 skew=1.02 loop=0.836ms grouped=0.373ms pad=0.699ms maxdiff(pad)=0.0083
+[balanced  ] E=  8 r=  8 skew=1.06 loop=1.602ms grouped=0.401ms pad=0.700ms maxdiff(pad)=0.0021
+[balanced  ] E=  8 r= 16 skew=1.06 loop=1.597ms grouped=0.400ms pad=0.696ms maxdiff(pad)=0.0031
+[balanced  ] E=  8 r= 32 skew=1.06 loop=1.599ms grouped=0.402ms pad=0.701ms maxdiff(pad)=0.0036
+[balanced  ] E=  8 r= 64 skew=1.06 loop=1.593ms grouped=0.374ms pad=0.706ms maxdiff(pad)=0.0054
+[balanced  ] E=  8 r=128 skew=1.06 loop=1.593ms grouped=0.377ms pad=0.699ms maxdiff(pad)=0.0072
+[balanced  ] E= 16 r=  8 skew=1.12 loop=3.121ms grouped=0.404ms pad=0.697ms maxdiff(pad)=0.0018
+[balanced  ] E= 16 r= 16 skew=1.12 loop=3.119ms grouped=0.402ms pad=0.698ms maxdiff(pad)=0.0027
+[balanced  ] E= 16 r= 32 skew=1.12 loop=3.121ms grouped=0.402ms pad=0.697ms maxdiff(pad)=0.0039
+[balanced  ] E= 16 r= 64 skew=1.12 loop=3.104ms grouped=0.379ms pad=0.698ms maxdiff(pad)=0.0061
+[balanced  ] E= 16 r=128 skew=1.12 loop=3.102ms grouped=0.381ms pad=0.698ms maxdiff(pad)=0.0085
+[balanced  ] E= 60 r=  8 skew=1.27 loop=11.331ms grouped=0.433ms pad=0.699ms maxdiff(pad)=0.0020
+[balanced  ] E= 60 r= 16 skew=1.27 loop=11.317ms grouped=0.434ms pad=0.695ms maxdiff(pad)=0.0030
+[balanced  ] E= 60 r= 32 skew=1.27 loop=11.337ms grouped=0.441ms pad=0.698ms maxdiff(pad)=0.0036
+[balanced  ] E= 60 r= 64 skew=1.27 loop=11.328ms grouped=0.414ms pad=0.697ms maxdiff(pad)=0.0049
+[balanced  ] E= 60 r=128 skew=1.27 loop=11.300ms grouped=0.423ms pad=0.702ms maxdiff(pad)=0.0069
+[单点 E=4 r=16 imbalanced] loop=0.875ms pad=1.00x grouped=2.18x winner=grouped drop=0.000
+[单点 E=4 r=16 balanced  ] loop=0.840ms pad=1.20x grouped=2.10x winner=grouped drop=0.007
+[out] /home/gdf/moe_opt_lab/results/moe_microbench.json

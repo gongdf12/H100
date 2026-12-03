@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moeopt"
+version = "0.1.0"
+description = "在真实 Qwen1.5-MoE 上复现 MoE grouped GEMM / Weight Pad / blockwise hybrid mask 的注意力优化"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.8",
+    "transformers>=4.45",
+    "einops",
+]
+
+[project.optional-dependencies]
+# FA4（CuTe DSL，SM90+）需要额外的运行时依赖；装不上时脚本会自动跳过该路径
+fa4 = ["nvidia-cutlass-dsl>=4.6.2", "apache-tvm-ffi", "torch-c-dlpack-ext", "quack-kernels"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["moeopt", "moeopt.kernels", "moeopt.models", "moeopt.attn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

@@ -1,0 +1,388 @@
+{
+ "env": {
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "python": "3.13",
+  "gpu": "NVIDIA H100 PCIe",
+  "capability": "9.0",
+  "sm_count": 114,
+  "mem_gib": 79.2,
+  "cuda_visible_devices": "1",
+  "flash_attn_4": "4.0.0b39",
+  "nvidia_cutlass_dsl": "4.8.1",
+  "grouped_mm": true,
+  "flex_attention": false
+ },
+ "config": {
+  "seqs": "1024,2048",
+  "blocks": 4,
+  "prefix_blocks": 1,
+  "batch": 2,
+  "heads": 16,
+  "dim": 128,
+  "out": "/home/gdf/moe_opt_lab/results/attn.json"
+ },
+ "rows": [
+  {
+   "path": "sdpa_additive",
+   "ok": true,
+   "ms_median": 0.23188800364732742,
+   "ms_p10": 0.23075200617313385,
+   "ms_p90": 0.2359679937362671,
+   "peak_delta_gib": 0.01,
+   "max_abs_diff_vs_fp32_ref": 0.00390625,
+   "buckets": {
+    "flash": 0,
+    "mem_efficient": 1,
+    "math": 0,
+    "other": 4
+   },
+   "top_kernels": [
+    {
+     "kernel": "fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass:",
+     "calls": 1
+    },
+    {
+     "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::bitwise_not_kernel_cuda(at::",
+     "calls": 1
+    },
+    {
+     "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::(anonymous namespace)::maske",
+     "calls": 1
+    },
+    {
+     "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, ",
+     "calls": 1
+    }
+   ],
+   "seq": 1024,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "sdpa_is_causal",
+   "ok": true,
+   "ms_median": 0.07214399799704552,
+   "ms_p10": 0.07049600034952164,
+   "ms_p90": 0.07440000027418137,
+   "peak_delta_gib": 0.008,
+   "max_abs_diff_vs_fp32_ref": null,
+   "buckets": {
+    "flash": 1,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 0
+   },
+   "top_kernels": [
+    {
+     "kernel": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false",
+     "calls": 1
+    }
+   ],
+   "seq": 1024,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "segmented",
+   "ok": true,
+   "ms_median": 0.2741439938545227,
+   "ms_p10": 0.2712959945201874,
+   "ms_p90": 0.28060799837112427,
+   "peak_delta_gib": 0.027,
+   "max_abs_diff_vs_fp32_ref": 0.00390625,
+   "buckets": {
+    "flash": 7,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 4
+   },
+   "top_kernels": [
+    {
+     "kernel": "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, fals",
+     "calls": 3
+    },
+    {
+     "kernel": "void pytorch_flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128,",
+     "calls": 3
+    },
+    {
+     "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:",
+     "calls": 4
+    },
+    {
+     "kernel": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false",
+     "calls": 1
+    }
+   ],
+   "seq": 1024,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "sdpa_causal_single",
+   "ok": true,
+   "ms_median": 0.07185600325465202,
+   "ms_p10": 0.07023999840021133,
+   "ms_p90": 0.07283200323581696,
+   "peak_delta_gib": 0.008,
+   "max_abs_diff_vs_fp32_ref": null,
+   "buckets": {
+    "flash": 1,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 0
+   },
+   "top_kernels": [
+    {
+     "kernel": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false",
+     "calls": 1
+    }
+   ],
+   "seq": 1024,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "flex",
+   "ok": true,
+   "ms_median": 0.1366560012102127,
+   "ms_p10": 0.12915199995040894,
+   "ms_p90": 0.15516799688339233,
+   "peak_delta_gib": 0.008,
+   "max_abs_diff_vs_fp32_ref": 0.00390625,
+   "buckets": {
+    "flash": 0,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 1
+   },
+   "top_kernels": [
+    {
+     "kernel": "triton_tem_fused_0",
+     "calls": 1
+    }
+   ],
+   "first_call_s": 1.63,
+   "seq": 1024,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "fa4",
+   "ok": true,
+   "ms_median": 0.20583999902009964,
+   "ms_p10": 0.19763199985027313,
+   "ms_p90": 0.23391999304294586,
+   "peak_delta_gib": 0.031,
+   "max_abs_diff_vs_fp32_ref": 0.00390625,
+   "buckets": {
+    "flash": 1,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 3
+   },
+   "top_kernels": [
+    {
+     "kernel": "kernel_cutlass_kernel_flash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__ten",
+     "calls": 1
+    },
+    {
+     "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:",
+     "calls": 3
+    }
+   ],
+   "first_call_s": 2.47,
+   "seq": 1024,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "sdpa_additive",
+   "ok": true,
+   "ms_median": 0.7487519979476929,
+   "ms_p10": 0.7426559925079346,
+   "ms_p90": 0.7897599935531616,
+   "peak_delta_gib": 0.023,
+   "max_abs_diff_vs_fp32_ref": 0.00390625,
+   "buckets": {
+    "flash": 0,
+    "mem_efficient": 1,
+    "math": 0,
+    "other": 4
+   },
+   "top_kernels": [
+    {
+     "kernel": "fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass:",
+     "calls": 1
+    },
+    {
+     "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::bitwise_not_kernel_cuda(at::",
+     "calls": 1
+    },
+    {
+     "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::(anonymous namespace)::maske",
+     "calls": 1
+    },
+    {
+     "kernel": "Memcpy DtoD (Device -> Device)",
+     "calls": 1
+    }
+   ],
+   "seq": 2048,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "sdpa_is_causal",
+   "ok": true,
+   "ms_median": 0.22240000218153,
+   "ms_p10": 0.20902399718761444,
+   "ms_p90": 0.233024001121521,
+   "peak_delta_gib": 0.016,
+   "max_abs_diff_vs_fp32_ref": null,
+   "buckets": {
+    "flash": 1,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 0
+   },
+   "top_kernels": [
+    {
+     "kernel": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false",
+     "calls": 1
+    }
+   ],
+   "seq": 2048,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "segmented",
+   "ok": true,
+   "ms_median": 0.3543679863214493,
+   "ms_p10": 0.3532159924507141,
+   "ms_p90": 0.3566400110721588,
+   "peak_delta_gib": 0.023,
+   "max_abs_diff_vs_fp32_ref": 0.00390625,
+   "buckets": {
+    "flash": 4,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 4
+   },
+   "top_kernels": [
+    {
+     "kernel": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false",
+     "calls": 4
+    },
+    {
+     "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:",
+     "calls": 4
+    }
+   ],
+   "seq": 2048,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "sdpa_causal_single",
+   "ok": true,
+   "ms_median": 0.21430400013923645,
+   "ms_p10": 0.2099519968032837,
+   "ms_p90": 0.21926400065422058,
+   "peak_delta_gib": 0.016,
+   "max_abs_diff_vs_fp32_ref": null,
+   "buckets": {
+    "flash": 1,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 0
+   },
+   "top_kernels": [
+    {
+     "kernel": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 4, false, false",
+     "calls": 1
+    }
+   ],
+   "seq": 2048,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "flex",
+   "ok": true,
+   "ms_median": 0.18561600148677826,
+   "ms_p10": 0.18515199422836304,
+   "ms_p90": 0.18751999735832214,
+   "peak_delta_gib": 0.016,
+   "max_abs_diff_vs_fp32_ref": 0.00390625,
+   "buckets": {
+    "flash": 0,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 1
+   },
+   "top_kernels": [
+    {
+     "kernel": "triton_tem_fused_0",
+     "calls": 1
+    }
+   ],
+   "first_call_s": 0.15,
+   "seq": 2048,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  },
+  {
+   "path": "fa4",
+   "ok": true,
+   "ms_median": 0.31670399010181427,
+   "ms_p10": 0.3154880106449127,
+   "ms_p90": 0.3178879916667938,
+   "peak_delta_gib": 0.062,
+   "max_abs_diff_vs_fp32_ref": 0.00390625,
+   "buckets": {
+    "flash": 1,
+    "mem_efficient": 0,
+    "math": 0,
+    "other": 3
+   },
+   "top_kernels": [
+    {
+     "kernel": "kernel_cutlass_kernel_flash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__ten",
+     "calls": 1
+    },
+    {
+     "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:",
+     "calls": 3
+    }
+   ],
+   "first_call_s": 2.22,
+   "seq": 2048,
+   "batch": 2,
+   "heads": 16,
+   "dim": 128
+  }
+ ],
+ "checks": {
+  "baseline_uses_mem_efficient": true,
+  "segmented_no_mem_efficient": true,
+  "segmented_within_tol": true,
+  "flex_no_mem_efficient": true,
+  "flex_within_tol": true,
+  "fa4_no_mem_efficient": true,
+  "fa4_within_tol": true
+ }
+}

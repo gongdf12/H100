@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proftrace"
+description = "PyTorch Profiler Chrome trace 调用链还原与 GPU 热点定位"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []                     # 核心零依赖：array 列存 + 标准库流式 JSON
+dynamic = ["version"]
+
+[project.optional-dependencies]
+fast = ["orjson"]                     # 写富化 trace 时更快（没有则自动退回 json）
+test = ["pytest"]
+
+[project.scripts]
+proftrace = "proftrace.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "proftrace.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

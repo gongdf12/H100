@@ -1,0 +1,58 @@
+# 权重 / 导出产物
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.onnx
+*.ort
+*.ckpt
+*.h5
+*.apk
+*.aar
+*.jar
+!sd3_edge_mobile/android/gradle/wrapper/gradle-wrapper.jar
+*.a
+*.so
+*.o
+
+# 数据集 / trace / 日志大文件
+*.tsv
+*.parquet
+*.arrow
+*.lmdb
+*.zip
+*.tar
+*.gz
+*.mp4
+wandb/
+data_model_train/
+local_dataset/train/
+local_dataset/test2017/
+GCC3/Train_GCC-training*
+out/traces/
+out/synth/
+
+# Python / 构建缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+tmp/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.whl
+
+# 工具链与 SDK
+toolchains/
+Android/Sdk/
+.gradle/
+node_modules/
+
+# wandb / 实验记录
+wandb-summary.json
+*.hprof

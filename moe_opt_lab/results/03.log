@@ -1,0 +1,8 @@
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  38%|███▊      | 3/8 [00:00<00:00, 20.37it/s]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:00<00:00, 19.90it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:00<00:00, 22.69it/s]
+[loop    ] 170.8 ms/iter  11993.8 tok/s  peak=12.2 GiB  losses=[15.412856, 14.017198, 13.813774]  drop=0.000
+[grouped ] 92.5 ms/iter  22136.5 tok/s  peak=12.2 GiB  losses=[15.412856, 14.018986, 13.812276]  drop=0.000
+[pad     ] 112.9 ms/iter  18141.4 tok/s  peak=12.8 GiB  losses=[15.412856, 14.018452, 13.812833]  drop=0.000
+[ratio vs loop] loop     1.00x
+[ratio vs loop] grouped  1.85x
+[ratio vs loop] pad      1.51x
+[out] /home/gdf/moe_opt_lab/results/e2e_lora_moe.json
